@@ -28,13 +28,9 @@ export const BOOKING_BUDGETS = [
   { value: "Not sure yet", hint: "Help us figure it out" },
 ] as const;
 
-/**
- * The sentence a visitor ticks before the form sends. The form shows it and
- * the API stores it on the lead with the time and IP, so it has to be the one
- * copy of the wording: if anyone asks what someone agreed to, this is it.
- */
-export const CONTACT_CONSENT_TEXT =
-  "I agree that ArkiTech Solutions can contact me by phone, text message and email about this request. Message frequency varies, message and data rates may apply, and I can reply STOP at any time.";
+// The API records the exact SMS language shown at the time of opt-in.
+export const CONTACT_SMS_CONSENT_TEXT =
+  "I agree to receive text messages from ArkiTech Solutions about this request at the number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. SMS consent is optional.";
 
 /**
  * Where people pick a time once they've answered: the 30-minute meeting on

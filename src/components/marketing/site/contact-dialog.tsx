@@ -14,7 +14,7 @@ import {
   BOOKING_TIMELINES,
   BOOKING_URL,
   bookingEmbedUrl,
-  CONTACT_CONSENT_TEXT,
+  CONTACT_SMS_CONSENT_TEXT,
 } from "@/lib/marketing/booking";
 import { CTA_LABEL, SITE } from "@/lib/marketing/site";
 
@@ -34,7 +34,7 @@ const EMPTY = {
   phone: "",
   business: "",
   message: "",
-  consent: false,
+  smsOptIn: false,
   website: "", // honeypot
 };
 
@@ -127,8 +127,8 @@ export function ContactDialog() {
           phone: form.phone.trim(),
           business: form.business.trim() || undefined,
           message: form.message.trim() || undefined,
-          consent: form.consent,
-          consentText: CONTACT_CONSENT_TEXT,
+          smsOptIn: form.smsOptIn,
+          smsConsentText: form.smsOptIn ? CONTACT_SMS_CONSENT_TEXT : undefined,
           website: form.website,
         }),
       });
@@ -372,20 +372,24 @@ export function ContactDialog() {
                             onChange={(e) => set("message", e.target.value)}
                           />
                         </div>
-                        <label className="flex items-start gap-3 text-sm leading-relaxed text-[var(--fg-2)]">
+                        <p className="text-sm text-[var(--dim)]">We may follow up by phone or email about your request.</p>
+                        <div className="flex items-start gap-3 text-sm leading-relaxed text-[var(--fg-2)]">
                           <input
+                            id="c-sms-opt-in"
                             type="checkbox"
-                            required
-                            checked={form.consent}
-                            onChange={(e) => set("consent", e.target.checked)}
+                            checked={form.smsOptIn}
+                            onChange={(e) => set("smsOptIn", e.target.checked)}
+                            aria-describedby="c-sms-policy-links"
                             className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]"
                           />
-                          <span>
-                            {CONTACT_CONSENT_TEXT} See our{" "}
-                            <a href="/legal/privacy" target="_blank" className="text-link text-[var(--fg)]">Privacy Policy</a> and{" "}
-                            <a href="/legal/sms" target="_blank" className="text-link text-[var(--fg)]">SMS terms</a>.
-                          </span>
-                        </label>
+                          <p>
+                            <label htmlFor="c-sms-opt-in">{CONTACT_SMS_CONSENT_TEXT}</label>{" "}
+                            <span id="c-sms-policy-links">
+                              See our <a href="/legal/privacy" target="_blank" className="text-link text-[var(--fg)]">Privacy Policy</a> and{" "}
+                              <a href="/legal/sms" target="_blank" className="text-link text-[var(--fg)]">SMS Terms</a>.
+                            </span>
+                          </p>
+                        </div>
                         <input
                           type="text"
                           name="website"
@@ -406,7 +410,7 @@ export function ContactDialog() {
                       <Nav
                         back={() => go("budget")}
                         submit
-                        nextDisabled={status === "sending" || !form.consent}
+                        nextDisabled={status === "sending"}
                         nextLabel={status === "sending" ? "Sending" : BOOKING_URL ? "Pick a time" : "Send it over"}
                       />
                     </form>

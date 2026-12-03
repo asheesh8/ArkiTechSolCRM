@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingRequest, sendContactEmail } from "@/lib/email";
 import { sendToCommandCenter } from "@/lib/command-center";
-import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_CONSENT_TEXT } from "@/lib/marketing/booking";
+import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
 import { checkPhone } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
 
@@ -23,13 +23,13 @@ const bookingSchema = z.object({
   timeline: oneOf(BOOKING_TIMELINES.map((t) => t.value)),
   budget: oneOf(BOOKING_BUDGETS.map((b) => b.value)),
   message: z.string().trim().max(4_000).optional(),
-  // The box under the form. It has to be ticked, and the text has to be the
-  // wording on screen, which is what gets stored as the record.
-  consent: z.literal(true),
-  consentText: z.literal(CONTACT_CONSENT_TEXT),
+  // An older tab may submit the bundled contact checkbox. Only the standalone
+  // SMS checkbox qualifies as an SMS opt-in.
+  smsOptIn: z.boolean().default(false),
+  smsConsentText: z.literal(CONTACT_SMS_CONSENT_TEXT).optional(),
   // Hidden field. A person never sees it, so anything in it came from a bot.
   website: z.string().max(200).optional(),
-});
+}).refine((data) => !data.smsOptIn || data.smsConsentText === CONTACT_SMS_CONSENT_TEXT);
 
 // The dialog before the questionnaire, still open in someone's tab mid-deploy.
 const plainSchema = z.object({
@@ -43,6 +43,9 @@ export async function POST(req: Request) {
 
   const booking = bookingSchema.safeParse(body);
   if (!booking.success) {
+    if (body && typeof body === "object" && "services" in body) {
+      return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
+    }
     const plain = plainSchema.safeParse(body);
     if (!plain.success) return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
     await sendContactEmail({ fromEmail: plain.data.email, subject: plain.data.name || "New project inquiry", message: plain.data.message });
@@ -67,8 +70,9 @@ Looking for: ${data.services.join(", ")}`,
     data.message ? `
 What they said:
 ${data.message}` : null,
-    `
-Contact consent: ticked at ${new Date().toISOString()} from IP ${ip}: "${data.consentText}"`,
+    data.smsOptIn
+      ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${CONTACT_SMS_CONSENT_TEXT}"`
+      : "SMS consent: no opt-in for this inquiry.",
     "They were shown the booking calendar next, so check for a booked call.",
   ]
     .filter(Boolean)
@@ -89,6 +93,7 @@ Contact consent: ticked at ${new Date().toISOString()} from IP ${ip}: "${data.co
       timeline: data.timeline,
       budget: data.budget,
       message: data.message,
+      smsOptIn: data.smsOptIn,
     }).then((res) => {
       if (res.error) throw new Error(res.error.message);
     }),

@@ -31,7 +31,7 @@ function Quote({ children }: { children: React.ReactNode }) {
 export default function SmsTermsPage() {
   return (
     <article>
-      <DocHeader title="SMS Terms" updated="October 30, 2026" active="sms" />
+      <DocHeader title="SMS Terms" updated="December 2, 2026" active="sms" />
 
       <P>
         These SMS Terms describe the text message program run by {SMS_SENDER}{" "}(&ldquo;ArkiTech,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
@@ -113,9 +113,10 @@ export default function SmsTermsPage() {
 
       <Section id="customers" title="6. Customers and Website Visitors">
         <P>
-          This program does not send automated or marketing texts to customers, prospects, or website visitors. If you give us your number on our website
-          and agree to be contacted, a member of our team may call or text you personally about your request. You can ask us to stop at any time by
-          replying STOP or by contacting us below, and we will not text you again.
+          This program does not send automated or marketing texts to customers, prospects, or website visitors. When you send an inquiry on our website,
+          you can separately opt in to receive personal text replies from our team about that inquiry. SMS consent is optional. Message frequency
+          varies. Message and data rates may apply. Reply <strong className={strong}>HELP</strong> for help or{" "}
+          <strong className={strong}>STOP</strong> to opt out.
         </P>
       </Section>
 

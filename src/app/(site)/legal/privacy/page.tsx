@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <article>
-      <DocHeader title="Privacy Policy" updated="October 30, 2026" active="privacy" />
+      <DocHeader title="Privacy Policy" updated="December 2, 2026" active="privacy" />
 
       <P>
         This Privacy Policy explains how {SMS_SENDER}{" "}(&ldquo;ArkiTech,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects,
@@ -154,17 +154,18 @@ export default function PrivacyPolicyPage() {
           <InlineLink href="/legal/sms">SMS Terms</InlineLink> describe the program in full, including the exact automatic replies.
         </P>
         <P>
-          The program sends no marketing texts and does not text customers or website visitors. If you give us your number on our website and agree to
-          be contacted, a member of our team may call or text you personally about your request, and will stop if you reply STOP or ask us to.
+          The internal program sends no marketing texts and does not enroll customers or website visitors. If you make an inquiry on our website, a
+          team member may follow up by phone or email. We only text you about the inquiry if you separately opt in to SMS. Reply STOP to opt out or
+          HELP for help.
         </P>
         <P>
-          Mobile numbers and SMS opt-in data are used only to send the messages described above. The only party that receives them is our messaging
-          provider, Twilio, solely to deliver those messages.
+          We keep SMS opt-in records internally to document your choice. For messages we send through Twilio, we provide the destination mobile number
+          and the information Twilio needs to deliver the message. Twilio receives that information solely to deliver messages on our behalf.
         </P>
         <Callout>
-          We do not sell, rent, or share mobile numbers or SMS opt-in data. No mobile information will be shared with third parties or affiliates for
-          marketing or promotional purposes. All of the above categories exclude text messaging originator opt-in data and consent; this information will
-          not be shared with any third parties.
+          We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. No mobile information will be
+          shared with third parties or affiliates for marketing or promotional purposes. The sharing categories above exclude SMS opt-in records and
+          consent, which we keep internally.
         </Callout>
 
         <P>

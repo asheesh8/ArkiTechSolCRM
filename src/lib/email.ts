@@ -54,6 +54,7 @@ export async function sendBookingRequest(opts: {
   timeline: string;
   budget: string;
   message?: string;
+  smsOptIn: boolean;
 }) {
   const rows: Array<[string, string | undefined]> = [
     ["Looking for", opts.services.join(", ")],
@@ -63,6 +64,7 @@ export async function sendBookingRequest(opts: {
     ["Business", opts.business],
     ["Email", opts.email],
     ["Phone", opts.phone],
+    ["SMS consent", opts.smsOptIn ? "Opted in for this inquiry" : "No opt-in for this inquiry"],
   ];
   return send({
     from: FROM,
@@ -71,7 +73,7 @@ export async function sendBookingRequest(opts: {
     subject: `[ArkiTech] New lead: ${opts.name} (${opts.services.join(", ")}, ${opts.timeline.toLowerCase()})`,
     html: base(`
 <h1>New lead from the website</h1>
-<p>${esc(opts.name)} answered the get-started questions on the site and agreed to be contacted. If a calendar invite follows, it comes from the booking page; reply here to reach them directly.</p>
+<p>${esc(opts.name)} submitted a website inquiry. If a calendar invite follows, it comes from the booking page; reply here to reach them directly.</p>
 <div class="info">
 ${rows.filter(([, v]) => v).map(([k, v], i) => `  <p${i ? ' style="margin-top:8px"' : ""}><strong>${k}:</strong> ${esc(v!)}</p>`).join("\n")}
 </div>
