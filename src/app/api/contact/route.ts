@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingRequest, sendContactEmail } from "@/lib/email";
-import { sendToCommandCenter } from "@/lib/command-center";
+import { sendToPortal } from "@/lib/portal-intake";
 import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
 import { checkPhone } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
 
 // The get-started form posts its questionnaire here. The answers go to the
-// studio inbox, the Command Center and this app's CRM as a lead, before the
+// studio inbox, the ArkiTech Portal and this app's CRM as a lead, before the
 // visitor picks a time, so someone who closes the calendar is still someone
 // we can follow up with.
 
@@ -57,32 +57,35 @@ export async function POST(req: Request) {
 
   const phone = checkPhone(data.phone);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const note = [
-    "Get-started form on arkitech-sol.com",
-    `Contact: ${data.name}`,
-    `Email: ${data.email}`,
-    `Phone: ${phone?.national ?? data.phone}`,
-    `
-Looking for: ${data.services.join(", ")}`,
+  // Keep consent and structured answers first so they survive the portal's
+  // intake note limit even when the visitor writes a long message.
+  const inquiryDetails = [
+    data.smsOptIn
+      ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${CONTACT_SMS_CONSENT_TEXT}"`
+      : "SMS consent: no opt-in for this inquiry.",
+    `Looking for: ${data.services.join(", ")}`,
     `Website today: ${data.currentSite}`,
     `Timeline: ${data.timeline}`,
     `Budget: ${data.budget}`,
     data.message ? `
 What they said:
 ${data.message}` : null,
-    data.smsOptIn
-      ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${CONTACT_SMS_CONSENT_TEXT}"`
-      : "SMS consent: no opt-in for this inquiry.",
     "They were shown the booking calendar next, so check for a booked call.",
   ]
     .filter(Boolean)
     .join("\n");
 
-  // Hot means they want it soon and have a budget in mind.
-  const hot = ["As soon as possible", "Within a month"].includes(data.timeline) && data.budget !== "Not sure yet";
+  const note = [
+    "Get-started form on arkitech-sol.com",
+    `Contact: ${data.name}`,
+    `Email: ${data.email}`,
+    `Phone: ${phone?.national ?? data.phone}`,
+    "",
+    inquiryDetails,
+  ].join("\n");
 
   // Any one landing is enough: the inbox and the two CRMs back each other up.
-  const [mail, lead, command] = await Promise.allSettled([
+  const [mail, lead, portal] = await Promise.allSettled([
     sendBookingRequest({
       name: data.name,
       email: data.email,
@@ -110,24 +113,21 @@ ${data.message}` : null,
       },
       select: { id: true },
     }),
-    sendToCommandCenter({
-      company: data.business || data.name,
-      contact: data.name,
+    sendToPortal({
+      company: data.business || undefined,
+      name: data.name,
       email: data.email,
-      phone: phone?.national ?? data.phone,
-      service: data.services.join(", "),
-      priority: hot ? "Priority" : "Standard",
-      notes: note,
+      phone: phone?.e164 ?? data.phone,
+      message: inquiryDetails,
     }),
   ]);
 
-  for (const [label, result] of [["email", mail], ["lead", lead], ["Command Center", command]] as const) {
+  for (const [label, result] of [["email", mail], ["lead", lead], ["ArkiTech Portal", portal]] as const) {
     if (result.status === "rejected") {
       console.error(`[Booking request] ${label} failed:`, result.reason instanceof Error ? result.reason.message : "unknown error");
     }
   }
-  const sentToCommand = command.status === "fulfilled" && command.value.status !== "skipped";
-  if (mail.status === "rejected" && lead.status === "rejected" && !sentToCommand) {
+  if (mail.status === "rejected" && lead.status === "rejected" && portal.status === "rejected") {
     return NextResponse.json({ error: "That didn't send." }, { status: 500 });
   }
 

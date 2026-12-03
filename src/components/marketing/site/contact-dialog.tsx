@@ -42,7 +42,7 @@ const EMPTY = {
  * The get-started form. Four quick questions (what, their site today, how
  * soon, what budget), then who they are and their consent to be contacted,
  * then the calendar. The answers post to /api/contact, which emails the
- * studio inbox and files the lead in the Command Center, before the calendar
+ * studio inbox and files the lead in the ArkiTech Portal, before the calendar
  * opens, so a visitor who never picks a time still reaches us.
  */
 export function ContactDialog() {
