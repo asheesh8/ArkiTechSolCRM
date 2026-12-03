@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingRequest, sendContactEmail } from "@/lib/email";
 import { sendToPortal } from "@/lib/portal-intake";
-import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
+import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_SMS_CONSENT_TEXT, PREVIOUS_CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
 import { checkPhone } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
 
@@ -26,10 +26,10 @@ const bookingSchema = z.object({
   // An older tab may submit the bundled contact checkbox. Only the standalone
   // SMS checkbox qualifies as an SMS opt-in.
   smsOptIn: z.boolean().default(false),
-  smsConsentText: z.literal(CONTACT_SMS_CONSENT_TEXT).optional(),
+  smsConsentText: z.enum([CONTACT_SMS_CONSENT_TEXT, PREVIOUS_CONTACT_SMS_CONSENT_TEXT]).optional(),
   // Hidden field. A person never sees it, so anything in it came from a bot.
   website: z.string().max(200).optional(),
-}).refine((data) => !data.smsOptIn || data.smsConsentText === CONTACT_SMS_CONSENT_TEXT);
+}).refine((data) => !data.smsOptIn || Boolean(data.smsConsentText));
 
 // The dialog before the questionnaire, still open in someone's tab mid-deploy.
 const plainSchema = z.object({
@@ -57,11 +57,12 @@ export async function POST(req: Request) {
 
   const phone = checkPhone(data.phone);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const smsConsentText = data.smsOptIn ? data.smsConsentText : undefined;
   // Keep consent and structured answers first so they survive the portal's
   // intake note limit even when the visitor writes a long message.
   const inquiryDetails = [
-    data.smsOptIn
-      ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${CONTACT_SMS_CONSENT_TEXT}"`
+    smsConsentText
+      ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${smsConsentText}"`
       : "SMS consent: no opt-in for this inquiry.",
     `Looking for: ${data.services.join(", ")}`,
     `Website today: ${data.currentSite}`,
@@ -96,7 +97,7 @@ ${data.message}` : null,
       timeline: data.timeline,
       budget: data.budget,
       message: data.message,
-      smsOptIn: data.smsOptIn,
+      smsConsentText,
     }).then((res) => {
       if (res.error) throw new Error(res.error.message);
     }),

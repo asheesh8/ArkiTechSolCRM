@@ -54,7 +54,7 @@ export async function sendBookingRequest(opts: {
   timeline: string;
   budget: string;
   message?: string;
-  smsOptIn: boolean;
+  smsConsentText?: string;
 }) {
   const rows: Array<[string, string | undefined]> = [
     ["Looking for", opts.services.join(", ")],
@@ -64,7 +64,7 @@ export async function sendBookingRequest(opts: {
     ["Business", opts.business],
     ["Email", opts.email],
     ["Phone", opts.phone],
-    ["SMS consent", opts.smsOptIn ? "Opted in for this inquiry" : "No opt-in for this inquiry"],
+    ["SMS consent", opts.smsConsentText || "No opt-in for this inquiry"],
   ];
   return send({
     from: FROM,

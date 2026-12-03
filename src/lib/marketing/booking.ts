@@ -30,6 +30,11 @@ export const BOOKING_BUDGETS = [
 
 // The API records the exact SMS language shown at the time of opt-in.
 export const CONTACT_SMS_CONSENT_TEXT =
+  "I agree to receive text messages from ArkiTech Solutions at the number I provided about this request and, if I become a client, a follow-up review request about the service I received. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. SMS consent is optional.";
+
+// Keep the wording from older browser tabs so their inquiries can still be
+// submitted and their consent covers only the scope they actually saw.
+export const PREVIOUS_CONTACT_SMS_CONSENT_TEXT =
   "I agree to receive text messages from ArkiTech Solutions about this request at the number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. SMS consent is optional.";
 
 /**

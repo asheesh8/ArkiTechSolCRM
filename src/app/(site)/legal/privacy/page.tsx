@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <article>
-      <DocHeader title="Privacy Policy" updated="December 2, 2026" active="privacy" />
+      <DocHeader title="Privacy Policy" updated="December 3, 2026" active="privacy" />
 
       <P>
         This Privacy Policy explains how {SMS_SENDER}{" "}(&ldquo;ArkiTech,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects,
@@ -154,9 +154,9 @@ export default function PrivacyPolicyPage() {
           <InlineLink href="/legal/sms">SMS Terms</InlineLink> describe the program in full, including the exact automatic replies.
         </P>
         <P>
-          The internal program sends no marketing texts and does not enroll customers or website visitors. If you make an inquiry on our website, a
-          team member may follow up by phone or email. We only text you about the inquiry if you separately opt in to SMS. Reply STOP to opt out or
-          HELP for help.
+          If you make an inquiry on our website, a team member may follow up by phone or email. If you opt in to SMS, we may text you about the inquiry.
+          If you become a client and agreed to receive review requests, we may also text you to ask for a review of the service you received. Reply STOP
+          to opt out or HELP for help.
         </P>
         <P>
           We keep SMS opt-in records internally to document your choice. For messages we send through Twilio, we provide the destination mobile number
