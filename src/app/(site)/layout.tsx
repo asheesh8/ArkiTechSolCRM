@@ -6,10 +6,10 @@ import { organizationJsonLd, SHARE_IMAGE, SITE_URL, websiteJsonLd } from "@/lib/
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   description:
-    "Websites, Google reviews, AI search pages, and the dashboards behind them. Built in Essex Junction, Vermont.",
+    "Websites, Google reviews, social cross-posting, and AI search. Built in Essex Junction, Vermont.",
   openGraph: {
     title: "ArkiTech Solutions",
-    description: "Websites, Google reviews, AI search pages, and the dashboards behind them. Built in Essex Junction, Vermont.",
+    description: "Websites, Google reviews, social cross-posting, and AI search. Built in Essex Junction, Vermont.",
     siteName: "ArkiTech Solutions",
     images: [SHARE_IMAGE],
   },

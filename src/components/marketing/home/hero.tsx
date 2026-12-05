@@ -6,7 +6,7 @@ import { Mark } from "@/components/marketing/brand/mark";
 import { useContact } from "@/components/marketing/site/contact-context";
 import { CTA_LABEL } from "@/lib/marketing/site";
 
-const WORDS = ["websites.", "dashboards.", "AI visibility."];
+const WORDS = ["websites.", "AI visibility."];
 
 /**
  * Burlington from the hill, sunset into night.

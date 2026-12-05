@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/site/page-header";
 import { PlanCard } from "@/components/marketing/pricing/plan-card";
-import { DashboardAddons } from "@/components/marketing/pricing/dashboard-addons";
 import { Closing } from "@/components/marketing/site/closing";
 import { ContactButton } from "@/components/marketing/site/contact-context";
 import { GROUPS, loadPlans } from "@/lib/marketing/plans";
@@ -14,7 +13,7 @@ import { JsonLd } from "@/components/marketing/seo/json-ld";
 export const metadata = pageMetadata({
   title: "Website, Google Business Profile & AEO Pricing | ArkiTech",
   description:
-    "Compare ArkiTech’s Growth Partnership, Social Media Cross-Posting, and AEO & GEO Website Build. See current rates, what’s included, and available dashboards.",
+    "Compare ArkiTech’s Growth Partnership, Social Media Cross-Posting, and Custom AEO & GEO Website Build. See monthly rates and request a quote for a custom build.",
   path: "/pricing",
 });
 
@@ -27,7 +26,7 @@ export default async function PricingPage() {
   const all = await loadPlans();
   const plans = plansIn(all, "plans");
   const [planGroup] = GROUPS;
-  const questions = pricingQuestions(all);
+  const questions = pricingQuestions();
   return (
     <>
       <JsonLd
@@ -38,7 +37,6 @@ export default async function PricingPage() {
             "@type": "OfferCatalog",
             name: "ArkiTech Solutions plans",
             url: `${SITE_URL}/pricing`,
-            // Dashboards have no published price, so only the plans are offers.
             itemListElement: plans.map(offerJsonLd),
           },
           faqJsonLd(questions),
@@ -47,7 +45,7 @@ export default async function PricingPage() {
       <PageHeader
         kicker="Website, Google Business Profile & AEO pricing"
         title="What it costs."
-        lede="Compare website and local marketing, social media cross-posting, and AI search. Each plan lists what’s included and what it costs."
+        lede="See monthly rates for local marketing and social media cross-posting, or contact us for a custom AI search website quote."
       >
         <ContactButton />
       </PageHeader>
@@ -59,9 +57,6 @@ export default async function PricingPage() {
             {plans.map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
-          </div>
-          <div id="dashboards" className="mt-4 scroll-mt-28">
-            <DashboardAddons plans={all} />
           </div>
         </div>
       </section>

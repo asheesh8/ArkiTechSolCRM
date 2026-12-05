@@ -20,12 +20,12 @@ export type SiteRoute = {
 };
 
 const STATIC: SiteRoute[] = [
-  { path: "", title: "Home", updated: "2026-11-11", section: "main" },
-  { path: "/services", title: "Services", updated: "2026-12-04", section: "main" },
-  { path: "/pricing", title: "Pricing", updated: "2026-12-04", section: "main" },
+  { path: "", title: "Home", updated: "2026-12-05", section: "main" },
+  { path: "/services", title: "Services", updated: "2026-12-05", section: "main" },
+  { path: "/pricing", title: "Pricing", updated: "2026-12-05", section: "main" },
   { path: "/work", title: "Work", updated: "2026-11-11", section: "main" },
   { path: "/about", title: "About and contact", updated: "2026-11-11", section: "main" },
-  { path: "/faq", title: "FAQ", updated: "2026-12-04", section: "main" },
+  { path: "/faq", title: "FAQ", updated: "2026-12-05", section: "main" },
   { path: "/blog", title: "Blog", updated: "2026-11-11", section: "main" },
   { path: "/aeo-geo", title: "AEO & GEO guides", updated: "2026-11-11", section: "aeo-geo" },
   { path: "/local-seo", title: "Local SEO guides", updated: "2026-11-11", section: "local-seo" },
@@ -37,7 +37,7 @@ const STATIC: SiteRoute[] = [
 
 /** Content modules register their pages here as they're added. */
 const SOURCES: (() => SiteRoute[])[] = [
-  () => services.map((s) => ({ path: `/services/${s.slug}`, title: s.name, updated: "2026-12-04", section: "services" as const })),
+  () => services.map((s) => ({ path: `/services/${s.slug}`, title: s.name, updated: "2026-12-05", section: "services" as const })),
   () =>
     blogTopics.map((s) => ({ path: `/blog/${s.post.slug}`, title: s.post.title, updated: s.post.updated, section: "blog" as const })),
   () => CONTENT_PAGES.map(({ page, section }) => ({ path: page.path, title: page.h1, updated: page.updated, noindex: page.noindex, section })),

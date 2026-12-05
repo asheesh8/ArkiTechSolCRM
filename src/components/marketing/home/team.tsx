@@ -13,7 +13,7 @@ const STORY: Record<(typeof PEOPLE)[number]["id"], { country: Country; story: st
     country: "nepal",
     story: [
       "Ashish grew up in Nepal and came to Burlington to study at Champlain College.",
-      "Ashish is the architect behind every build: product vision, engineering and design. Every site, dashboard and page we ship is built by Ashish, start to finish, with no agency layer and no junior handed the project after you sign.",
+      "Ashish is the architect behind every build: product vision, engineering and design. Every site and page we ship is built by Ashish, start to finish, with no agency layer and no junior handed the project after you sign.",
     ],
     does: ["Design", "Engineering", "Product"],
   },

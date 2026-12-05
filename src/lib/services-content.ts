@@ -1,10 +1,11 @@
 /**
  * Service and blog content for the marketing site.
  *
- * The service pages cover social cross-posting, dashboards and CRM, and AI search optimization. Rates and plan comparisons live on /pricing.
+ * The service pages cover social cross-posting and AI search optimization. Rates and plan comparisons live on /pricing.
  */
 
 import type { Link, Section } from "@/lib/content/types";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
 import type { Faq } from "@/lib/marketing/faq";
 
 export type DemoPost = {
@@ -32,7 +33,6 @@ export type Service = {
   tagline: string;
   summary: string;
   includes: string[];
-  options?: { title: string; items: string[] };
   /** Question H2s with answers, shown under "What's included". */
   sections?: Section[];
   /** Shown on the page and given as FAQPage schema, from the same array. */
@@ -59,14 +59,39 @@ const webDesignArticle: BlogTopic = {
     description:
       "Why page speed is a sales number for a local business: a slow site on a phone loses the caller to the next search result before they read a word.",
     published: "2026-08-19",
-    updated: "2026-10-21",
+    updated: "2026-12-05",
     readingTime: "4 min read",
     body: [
       "Most small business owners get handed a performance score and told it matters, without anyone explaining why. So it goes in the same mental folder as the tyre pressure light: probably important, definitely someone else's job.",
       "Here is the version that matters. Someone searches for what you do. They tap the first result. If it hangs, they do not wait and think about your craftsmanship. They hit back and tap the next one. That is the entire mechanism, and it happens before a single word of your copy gets read.",
       "This is why we refuse page builders. A builder ships the code for every feature it might ever need, on every page, whether you use it or not. You end up paying for a toolbox on every single visit. Hand-written pages ship what the page uses and nothing else.",
       "The practical effect on a phone, on rural signal, is the difference between a site that appears and a site that loads. In our experience that gap is where most local leads quietly go missing. Not to a better competitor, just to a faster one.",
-      "The same logic runs the other way once they land. A fast site that captures the enquiry properly and files it where you can see it is the difference between a visit and a booked job. That is what the CRM dashboard behind the site is for: every enquiry in one place, so none of them sit unanswered in an inbox.",
+      "The same logic runs the other way once they land. A fast site that captures the enquiry properly gives you a better chance to turn a visit into a booked job. If you use a CRM, you can keep those enquiries in one place and follow up.",
+    ],
+  },
+};
+
+const crmArticle: BlogTopic = {
+  slug: "dashboards",
+  name: "CRM",
+  summary: CLIENT_PORTAL_ACCESS,
+  href: "/pricing#growth-partnership",
+  linkTitle: "Growth Partnership",
+  post: {
+    slug: "your-crm-is-a-notebook",
+    title: "Your CRM is a notebook and that's the problem",
+    excerpt: "Nothing wrong with a notebook. The problem is it only exists in one van.",
+    description:
+      "When the customer list lives in one notebook in one van, leads get lost. Why local small businesses outgrow paper, and what a simple CRM changes.",
+    published: "2026-08-19",
+    updated: "2026-12-05",
+    readingTime: "4 min read",
+    body: [
+      "Most local businesses run a perfectly good system. It is just distributed across a notebook in the van, a phone's call history, and one person's recall. It works right up until two people need the same answer at once.",
+      "The failure is never dramatic. Somebody quotes a job that was already quoted. A customer gets chased for an invoice they settled last week. A callback promised on a Tuesday evening never lands anywhere it can be seen.",
+      "Putting everything on one record does not make anyone work harder. It makes the second person able to answer without ringing the first.",
+      "Putting leads and clients in one CRM gives the next person the context they need to follow up.",
+      "The test is simple: if the person who normally handles a customer is off for a week, can anyone else pick it up cold? If not, the system is a memory, not a process.",
     ],
   },
 };
@@ -98,53 +123,10 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "dashboards",
-    name: "Dashboards & CRM",
-    seo: {
-      title: "Business Dashboards & CRM for Small Businesses | ArkiTech",
-      h1: "Business dashboards and CRM for small businesses",
-      description:
-        "Overview and CRM dashboards for your leads and clients, plus Analytics, Finance, an AI Assistant and Scheduling dashboards you can add to your website plan."
-    },
-    tagline: "Your whole business in one place",
-    summary:
-      "Track leads, manage clients, and see how your business is doing. Overview and CRM come with the Growth Partnership.",
-    includes: [
-      "Overview: the state of the business at a glance",
-      "CRM: every lead and client in one place",
-    ],
-    options: {
-      title: "Dashboard add-ons",
-      items: [
-        "Analytics: connect Google Analytics, Meta, and social accounts",
-        "Finance: create quotes and track income and expenses",
-        "AI Assistant: ask questions about your business data",
-        "Scheduling: sync your calendars in one place",
-      ],
-    },
-    post: {
-      slug: "your-crm-is-a-notebook",
-      title: "Your CRM is a notebook and that's the problem",
-      excerpt: "Nothing wrong with a notebook. The problem is it only exists in one van.",
-      description:
-        "When the customer list lives in one notebook in one van, leads get lost. Why local small businesses outgrow paper, and what a simple CRM changes.",
-      published: "2026-08-19",
-      updated: "2026-10-21",
-      readingTime: "4 min read",
-      body: [
-        "Most local businesses run a perfectly good system. It is just distributed across a notebook in the van, a phone's call history, and one person's recall. It works right up until two people need the same answer at once.",
-        "The failure is never dramatic. Somebody quotes a job that was already quoted. A customer gets chased for an invoice they settled last week. A callback promised on a Tuesday evening never lands anywhere it can be seen.",
-        "Putting everything on one record does not make anyone work harder. It makes the second person able to answer without ringing the first.",
-        "Putting every lead and client in one dashboard is what changes that. The CRM dashboard holds every enquiry your website brings in and every client you have worked with, so the second person can answer without ringing the first.",
-        "The test is simple: if the person who normally handles a customer is off for a week, can anyone else pick it up cold? If not, the system is a memory, not a process.",
-      ],
-    },
-  },
-  {
     slug: "ai-search",
-    name: "AEO & GEO Website Build",
+    name: CUSTOM_AEO_BUILD,
     seo: {
-      title: "AEO & GEO Website Build for Local Businesses | ArkiTech",
+      title: "Custom AEO & GEO Website Builds | ArkiTech",
       h1: "AEO & GEO website build for local businesses",
       description:
         "An AEO & GEO website build with up to 200 pages written to answer customer questions and help tools like ChatGPT, Perplexity, and Gemini find and cite them.",
@@ -253,6 +235,7 @@ export const services: Service[] = [
 /** The services that have a blog post, which is what the blog lists. */
 export const blogTopics: BlogTopic[] = [
   webDesignArticle,
+  crmArticle,
   ...services
     .filter((s): s is Service & { post: DemoPost } => s.post != null)
     .map((s) => ({ ...s, href: `/services/${s.slug}` })),

@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/marketing/seo";
 export const metadata = pageMetadata({
   title: "Website Design FAQ: Cost, Ownership, Timelines | ArkiTech",
   description:
-    "Straight answers on what ArkiTech costs, contracts and ownership, AEO and GEO, Google Business Profile and reviews, build times, and the dashboards.",
+    "Straight answers on what ArkiTech costs, contracts and ownership, AEO and GEO, Google Business Profile and reviews, build times, and optional client portal access.",
   path: "/faq",
 });
 

@@ -10,9 +10,9 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 
 export const metadata = pageMetadata({
-  title: "Social Media, Dashboards & AI Search in Vermont | ArkiTech",
+  title: "Social Media & AI Search in Vermont | ArkiTech",
   description:
-    "An Essex Junction, Vermont studio offering social media cross-posting, business dashboards and CRM, and AEO & GEO website builds.",
+    "An Essex Junction, Vermont studio offering social media cross-posting and custom AEO & GEO website builds.",
   path: "/services",
 });
 
@@ -21,9 +21,9 @@ export default function ServicesIndex() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
       <PageHeader
-        title="Social media, dashboards & AI search"
+        title="Social media & AI search"
         wide
-        lede="Keep your social channels current, organize leads in one place, and help customers find you through AI search."
+        lede="Keep your social channels current and help customers find you through AI search."
       >
         <Link href="/pricing" className="ak-btn ak-btn-ghost">Compare plans and pricing</Link>
       </PageHeader>

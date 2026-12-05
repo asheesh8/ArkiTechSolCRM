@@ -98,7 +98,7 @@ export const TOWNS: TownPageData[] = [
       {
         term: "Intake is the bottleneck",
         detail:
-          "Booking, forms and reminders are where practices lose hours a week. Getting every enquiry into one place, with the [CRM dashboard](/services/dashboards), is most of the fix.",
+          "Booking, forms and reminders are where practices lose hours a week. Keeping inquiries in one place helps staff follow up.",
       },
     ],
     todo: "add a South Burlington client or connection if there is one, and confirm the Dorset Street and airport-corridor description.",
@@ -124,14 +124,8 @@ export const TOWNS: TownPageData[] = [
         q: "Do you build websites for medical and professional offices?",
         a: "Yes. Most of South Burlington's businesses are practices and offices, and their sites have to look established, load fast on a phone and make it easy to call or book. We build each site by hand rather than from a template.",
       },
-      {
-        q: "Can you help with scheduling?",
-        a: "The Scheduling dashboard is an add-on that syncs every calendar you use into one view, so appointments booked in different places show up together. You can add it to the Growth Partnership; ask us about it on the call.",
-        todo: "confirm which booking tools you connect, and whether online booking is part of the build.",
-      },
     ],
     related: [
-      { href: "/services/dashboards", label: "Dashboards & CRM" },
       { href: "/local-seo/google-reviews", label: "Getting more Google reviews, the right way" },
       { href: "/service-areas/burlington", label: "Website design in Burlington" },
       { href: "/pricing", label: "Plans and pricing" },

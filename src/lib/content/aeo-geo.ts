@@ -213,7 +213,7 @@ export const AEO_GEO_GUIDES: ContentPage[] = [
     faqs: [
       {
         q: "How much does AEO and GEO cost?",
-        a: "The basics in this guide you can do yourself for free. Our AEO & GEO Website Build is a $3,000 one-time project: up to 200 unique pages written to be found and cited by answer engines. After it, you choose a hosting plan or own the site outright.",
+        a: "The basics in this guide you can do yourself for free. We quote custom AEO & GEO website builds based on the project. A build can include up to 200 pages written for search and AI answer engines. After launch, you can choose a hosting plan or own the site outright.",
         link: { href: "/pricing", label: "See every plan" },
       },
       {

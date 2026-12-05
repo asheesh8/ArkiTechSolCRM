@@ -7,7 +7,7 @@ import type { PricingPlan } from "@/lib/pricing";
  */
 
 export type Plan = PricingPlan;
-export type GroupKey = "plans" | "addons";
+export type GroupKey = "plans";
 export type Group = { key: GroupKey; label: string; blurb: string };
 
 /** Same output as formatMoney in @/lib/pricing: $195, never $195.00, real cents kept. */

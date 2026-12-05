@@ -1,3 +1,4 @@
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -31,14 +32,7 @@ export const PRICING_GROUPS = [
     key: "plans",
     label: "Plans",
     blurb:
-      "Compare the Growth Partnership, Social Media Cross-Posting, and the AEO & GEO Website Build.",
-  },
-  {
-    key: "addons",
-    label: "Dashboard add-ons",
-    // Every dashboard is listed without a price, by the owner's decision (2026-11-11).
-    blurb:
-      "Overview and CRM come with the Growth Partnership. Add dashboards as needed.",
+      "Compare the Growth Partnership, Social Media Cross-Posting, and the Custom AEO & GEO Website Build.",
   },
 ] as const;
 
@@ -60,8 +54,7 @@ export const DEFAULT_PLANS: PricingPlan[] = [
       "Google Business Profile management",
       "Replies to your Google reviews",
       "30 review requests a month",
-      // TODO(owner): confirm the Overview and CRM dashboards are still included.
-      "Overview and CRM dashboards included",
+      CLIENT_PORTAL_ACCESS,
     ],
     featured: true,
     active: true,
@@ -87,12 +80,12 @@ export const DEFAULT_PLANS: PricingPlan[] = [
   {
     slug: "ai-search",
     group: "plans",
-    name: "AEO & GEO Website Build",
+    name: CUSTOM_AEO_BUILD,
     blurb:
       "Up to 200 unique, value-packed pages built to be found and cited by answer engines like ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude.",
     monthlyCents: null,
-    onceCents: 300000,
-    priceNote: null,
+    onceCents: null,
+    priceNote: "Quoted to your scope",
     features: [
       "Up to 200 unique, value-packed pages",
       "Built to be found and cited by AI answer engines",
@@ -104,82 +97,41 @@ export const DEFAULT_PLANS: PricingPlan[] = [
     active: true,
     sortOrder: 30,
   },
-
-  // ---------------------------------------------------------- Dashboard add-ons
-  {
-    slug: "dashboard-analytics",
-    group: "addons",
-    name: "Analytics",
-    blurb: "Google Analytics, Meta and your other social accounts, connected in one view.",
-    monthlyCents: null,
-    onceCents: null,
-    priceNote: null,
-    features: [],
-    featured: false,
-    active: true,
-    sortOrder: 10,
-  },
-  {
-    slug: "dashboard-finance",
-    group: "addons",
-    name: "Finance",
-    blurb: "Quote generation, and the money coming in and going out.",
-    monthlyCents: null,
-    onceCents: null,
-    priceNote: null,
-    features: [],
-    featured: false,
-    active: true,
-    sortOrder: 20,
-  },
-  {
-    slug: "dashboard-ai-assistant",
-    group: "addons",
-    name: "AI Assistant",
-    blurb: "Reads all your centralized data and gives you clear answers about your business.",
-    monthlyCents: null,
-    onceCents: null,
-    priceNote: null,
-    features: [],
-    featured: false,
-    active: true,
-    sortOrder: 30,
-  },
-  {
-    slug: "dashboard-scheduling",
-    group: "addons",
-    name: "Scheduling",
-    blurb: "Every calendar you use, synced into one.",
-    monthlyCents: null,
-    onceCents: null,
-    priceNote: null,
-    features: [],
-    featured: false,
-    active: true,
-    sortOrder: 40,
-  },
 ];
 
 const RETIRED_PLAN = "custom-website";
 const SOCIAL_PLAN = DEFAULT_PLANS.find((p) => p.slug === "social-cross-posting")!;
 
-/** Reconcile saved pricing from before the social package was introduced. */
+/** Bring previously saved offers in line with the current public packages. */
 export function reconcilePricingPlans(rows: PricingPlan[]): PricingPlan[] {
-  if (rows.length === 0 || rows.some((p) => !PRICING_GROUPS.some((g) => g.key === p.group))) {
-    return DEFAULT_PLANS;
-  }
+  const current = rows.filter((p) => p.group === "plans" && p.slug !== RETIRED_PLAN);
+  if (current.length === 0) return DEFAULT_PLANS;
 
-  const plans = rows.filter((p) => p.slug !== RETIRED_PLAN).map((p) =>
-    p.slug === "growth-partnership"
-      ? {
-          ...p,
-          blurb: p.blurb.replace(/^A 12-month partnership:\s*we\b/i, "We"),
-          priceNote: /^12[- ]month/i.test(p.priceNote ?? "") ? null : p.priceNote,
-        }
-      : p,
-  );
+  const plans = current.map((plan) => {
+    if (plan.slug === "growth-partnership") {
+      return {
+        ...plan,
+        blurb: plan.blurb.replace(/^A 12-month partnership:\s*we\b/i, "We"),
+        priceNote: /^12[- ]month/i.test(plan.priceNote ?? "") ? null : plan.priceNote,
+        features: [
+          ...plan.features.filter((feature) => feature !== CLIENT_PORTAL_ACCESS && !/\bdashboards?\b/i.test(feature)),
+          CLIENT_PORTAL_ACCESS,
+        ],
+      };
+    }
+    if (plan.slug === "ai-search") {
+      return {
+        ...plan,
+        name: CUSTOM_AEO_BUILD,
+        onceCents: null,
+        monthlyCents: null,
+        priceNote: "Quoted to your scope",
+      };
+    }
+    return plan;
+  });
   if (!plans.some((p) => p.slug === SOCIAL_PLAN.slug)) plans.push(SOCIAL_PLAN);
-  return plans.sort((a, b) => a.group.localeCompare(b.group) || a.sortOrder - b.sortOrder);
+  return plans.sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export function formatMoney(cents: number) {

@@ -6,31 +6,16 @@ import { Reveal } from "@/components/marketing/site/reveal";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
 import { services } from "@/lib/services-content";
 
-/**
- * Three cells, each carrying the nineteenth-century machine it descends from.
- * The grid is shaped to the plates: the wide elevation gets the wide cell and
- * the tall engine the tall one, whatever order the services are listed in.
- */
-const LAYOUT: Record<string, { cell: string; art: string; tone: "paper" | "raised" | "night"; wideCopy?: boolean; detail: string }> = {
+const LAYOUT: Record<string, { art: string; tone: "raised" | "night"; detail: string }> = {
   "social-cross-posting": {
-    cell: "lg:order-1 lg:col-span-4",
-    art: "h-44 lg:absolute lg:inset-y-7 lg:right-7 lg:h-auto lg:w-[46%]",
+    art: "h-44",
     tone: "raised",
     detail: "Coordinated publishing across your social channels",
-    wideCopy: true,
   },
   "ai-search": {
-    cell: "lg:order-2 lg:col-span-2 lg:row-span-2",
-    art: "h-56 lg:h-auto lg:min-h-[16rem] lg:flex-1",
+    art: "h-44",
     tone: "night",
     detail: "Search strategy and content built around real questions",
-  },
-  dashboards: {
-    cell: "sm:col-span-2 lg:order-3 lg:col-span-4",
-    art: "h-40 lg:absolute lg:inset-y-7 lg:right-7 lg:h-auto lg:w-[40%]",
-    tone: "paper",
-    detail: "Overview and CRM included, more dashboards available",
-    wideCopy: true,
   },
 };
 
@@ -39,28 +24,26 @@ export function ServicesGrid() {
     <section id="services" className="band section">
       <div className="shell">
         <div className="max-w-3xl">
-          <h2 className="ak-display h-xl">Social posting, dashboards and AI search.</h2>
+          <h2 className="ak-display h-xl">Social posting and AI search.</h2>
           <p className="ak-lede mt-6 max-w-[52ch]">
-            Share business updates across your social channels, track leads in one place, and build pages
-            that AI search tools can find and cite.
+            Share business updates across your social channels and create pages that AI search tools can find and cite.
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(17rem,auto)] lg:grid-cols-6">
+        <ul className="mt-14 grid gap-3 sm:grid-cols-2">
           {services.map((s, i) => {
             const l = LAYOUT[s.slug];
             return (
-              <Reveal as="li" key={s.slug} delay={i * 70} className={l.cell}>
+              <Reveal as="li" key={s.slug} delay={i * 70}>
                 <Link
                   href={`/services/${s.slug}`}
                   className={clsx(
                     "group relative isolate flex h-full flex-col overflow-hidden border p-7 transition-colors duration-300 sm:p-8",
                     l.tone === "raised" && "border-transparent bg-[var(--bg-2)] hover:border-[var(--rule-strong)]",
-                    l.tone === "paper" && "border-[var(--rule)] bg-[var(--bg)] hover:border-[var(--rule-strong)]",
                     l.tone === "night" && "band-night border-transparent",
                   )}
                 >
-                  <div className={clsx("relative z-10 max-w-[30rem]", l.wideCopy && "lg:max-w-[48%]")}>
+                  <div className="relative z-10 max-w-[30rem]">
                     <h3 className="ak-display h-md">{s.name}</h3>
                     <p className="mt-3 text-[var(--fg-2)]">{s.tagline}.</p>
                   </div>

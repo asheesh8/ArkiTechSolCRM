@@ -1,4 +1,5 @@
-import { money, plansIn, type Plan } from "@/lib/marketing/plan-display";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
+import { money, type Plan } from "@/lib/marketing/plan-display";
 import { SPEED_FLOOR } from "@/lib/pagespeed-audit";
 
 /**
@@ -16,18 +17,14 @@ const find = (plans: Plan[], slug: string) => plans.find((p) => p.slug === slug 
 function priceWords(plans: Plan[]) {
   const partner = find(plans, "growth-partnership");
   const social = find(plans, "social-cross-posting");
-  const aeo = find(plans, "ai-search");
   return {
     partner: partner?.monthlyCents != null ? `${money(partner.monthlyCents)}/month` : "the Growth Partnership price",
     social: social?.monthlyCents != null ? `${money(social.monthlyCents)}/month` : "the current cross-posting rate",
-    aeo: aeo?.onceCents != null ? money(aeo.onceCents) : "the AEO & GEO build price",
-    addonNames: plansIn(plans, "addons").map((p) => p.name),
   };
 }
 
 /** The pricing page's question sections, also the start of the FAQ hub's money group. */
-export function pricingQuestions(plans: Plan[]): Faq[] {
-  const w = priceWords(plans);
+export function pricingQuestions(): Faq[] {
   return [
     {
       q: "Which plan is right for my business?",
@@ -48,7 +45,7 @@ export function pricingQuestions(plans: Plan[]): Faq[] {
     },
     {
       q: "Are there setup fees or hidden costs?",
-      a: `No. Every plan's price is on the pricing page, and it's the whole price for what that plan lists. The only optional extras are dashboard add-ons${w.addonNames.length ? ` (${w.addonNames.join(", ")})` : ""}, which you choose whether to add; ask us about them on the call.`,
+      a: "Monthly rates are listed on the pricing page. For a custom AEO & GEO website build, we’ll review your requirements and confirm what’s included and what it costs in your proposal.",
     },
     {
       q: "What does the PageSpeed guarantee mean?",
@@ -72,18 +69,18 @@ const pick = (items: Faq[], q: string) => {
  */
 export function faqGroups(plans: Plan[]): FaqGroup[] {
   const w = priceWords(plans);
-  const pricing = pricingQuestions(plans);
+  const pricing = pricingQuestions();
   return [
     {
       heading: "Money",
       items: [
         {
           q: "What does it cost?",
-          a: `Growth Partnership is ${w.partner}, Social Media Cross-Posting is ${w.social}, and the AEO & GEO Website Build is ${w.aeo} as a one-time project.`,
+          a: `Growth Partnership is ${w.partner}, Social Media Cross-Posting is ${w.social}, and we quote the ${CUSTOM_AEO_BUILD} based on your project.`,
           link: { href: "/pricing", label: "See every plan" },
         },
         { ...pick(pricing, "Which plan is right for my business?"), link: { href: "/pricing", label: "Compare the plans" } },
-        { ...pick(pricing, "Are there setup fees or hidden costs?"), link: { href: "/pricing", label: "See every price" } },
+        { ...pick(pricing, "Are there setup fees or hidden costs?"), link: { href: "/pricing", label: "View plans and pricing" } },
       ],
     },
     {
@@ -103,8 +100,8 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
           link: { href: "/aeo-geo/seo-vs-aeo-vs-geo", label: "SEO vs AEO vs GEO" },
         },
         {
-          q: "What's in the AEO & GEO Website Build?",
-          a: `Up to 200 unique, value-packed pages, each answering a real question your customers ask, written so answer engines like ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude can find and cite them. It's a ${w.aeo} one-time build; afterwards you choose a hosting plan or own the site outright.`,
+          q: `What’s in the ${CUSTOM_AEO_BUILD}?`,
+          a: `Up to 200 unique, value-packed pages, each answering a real question your customers ask, written so answer engines like ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude can find and cite them. Contact us for a quote. After launch, you can choose a hosting plan or own the site outright.`,
           link: { href: "/services/ai-search", label: "The AEO & GEO Website Build" },
         },
         {
@@ -151,9 +148,8 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
           todo: "say how long the AEO & GEO Website Build usually takes.",
         },
         {
-          q: "What are the dashboards?",
-          a: "The Growth Partnership includes Overview and CRM dashboards. Analytics, Finance, AI Assistant, and Scheduling are available as add-ons.",
-          link: { href: "/services/dashboards", label: "Dashboards & CRM" },
+          q: "Can I access my CRM or website analytics?",
+          a: CLIENT_PORTAL_ACCESS,
         },
       ],
     },

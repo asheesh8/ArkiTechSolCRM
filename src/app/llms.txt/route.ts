@@ -1,4 +1,4 @@
-import { loadPlans, GROUPS } from "@/lib/marketing/plans";
+import { loadPlans } from "@/lib/marketing/plans";
 import { money, plansIn, tidy, type Plan } from "@/lib/marketing/plan-display";
 import { OFFER_TERMS } from "@/lib/marketing/offers";
 import { indexableRoutes, type SiteRoute } from "@/lib/marketing/routes";
@@ -58,7 +58,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`,
     "",
-    `> ${SITE.name} (${SITE.legalName}) is a two-person web design studio in ${SITE.studio}. We build fast custom websites, manage Google Business Profiles and reviews, build business dashboards and CRM, and build AEO (answer engine optimization) and GEO (generative engine optimization) websites meant to be found and cited by answer engines. We serve ${towns} and the rest of ${AREA_SERVED.state}, and work remotely with clients anywhere in the US.`,
+    `> ${SITE.name} (${SITE.legalName}) is a two-person web design studio in ${SITE.studio}. We build fast custom websites, manage Google Business Profiles and reviews, coordinate social media cross-posting, and build AEO (answer engine optimization) and GEO (generative engine optimization) websites meant to be found and cited by answer engines. We serve ${towns} and the rest of ${AREA_SERVED.state}, and work remotely with clients anywhere in the US.`,
     "",
     `- Website: ${SITE_URL}`,
     `- Phone: ${SITE.phone}`,
@@ -72,17 +72,8 @@ export async function GET() {
     "",
     `Full table: ${url("/pricing")}`,
     "",
-    ...GROUPS.flatMap((g) => {
-      const rows = plansIn(plans, g.key);
-      if (rows.length === 0) return [];
-      return [
-        `### ${g.label}`,
-        "",
-        // Dashboards are listed without prices.
-        ...(g.key === "plans" ? rows.flatMap(planLines) : rows.map((p) => `- ${p.name}: ${tidy(p.blurb)}`)),
-        "",
-      ];
-    }),
+    ...plansIn(plans, "plans").flatMap(planLines),
+    "",
     "We don't promise that any business will appear in ChatGPT or other AI answers; nobody can.",
     "",
     "## Services",

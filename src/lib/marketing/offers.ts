@@ -5,6 +5,9 @@
  * schema all read these, keyed by plan slug, so the wording stays in step.
  * Prices themselves stay in the pricing table (src/lib/pricing.ts).
  */
+export const CUSTOM_AEO_BUILD = "Custom AEO & GEO Website Build";
+export const CLIENT_PORTAL_ACCESS = "Clients can request access to their own CRM or analytics in the ArkiTech Portal.";
+
 export type OfferTerms = {
   /** Fixed contract length, in months. */
   termMonths?: number;
@@ -12,10 +15,12 @@ export type OfferTerms = {
   notIncluded?: string[];
   hosting?: string;
   ownership?: string;
+  contactForQuote?: boolean;
 };
 
 export const OFFER_TERMS: Record<string, OfferTerms> = {
   "ai-search": {
+    contactForQuote: true,
     ownership: "After the build, pick a hosting plan or own the site outright.",
   },
 };
@@ -24,6 +29,4 @@ export const OFFER_TERMS: Record<string, OfferTerms> = {
 export const SERVICE_OFFERS: Record<string, string[]> = {
   "social-cross-posting": ["social-cross-posting"],
   "ai-search": ["ai-search"],
-  // Dashboards are listed without prices, so the page carries no Offer for them.
-  dashboards: [],
 };

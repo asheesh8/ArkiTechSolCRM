@@ -26,7 +26,7 @@ export const SHARE_IMAGE = {
   url: DEFAULT_IMAGE,
   width: 1200,
   height: 630,
-  alt: "ArkiTech Solutions: custom websites, dashboards and AI search. Burlington, Vermont.",
+  alt: "ArkiTech Solutions: custom websites and AI search. Burlington, Vermont.",
 };
 
 /**
@@ -120,8 +120,7 @@ export function offerJsonLd(plan: PricingPlan) {
     name: plan.name,
     description: plan.blurb,
     url: `${SITE_URL}/pricing`,
-    ...(price != null ? { price: price / 100 } : {}),
-    priceCurrency: "USD",
+    ...(price != null ? { price: price / 100, priceCurrency: "USD" } : {}),
     ...(specs.length ? { priceSpecification: specs.length === 1 ? specs[0] : specs } : {}),
     seller: { "@id": ORG_ID },
   };
@@ -140,7 +139,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}${DEFAULT_IMAGE}`,
     description:
-      "Essex Junction, Vermont web design studio serving Burlington and Chittenden County: custom websites, Google Business Profile and review management, business dashboards, and AEO & GEO website builds.",
+      "Essex Junction, Vermont web design studio serving Burlington and Chittenden County: custom websites, Google Business Profile and review management, social media cross-posting, and AEO & GEO website builds.",
     telephone: SITE.phoneE164,
     email: SITE.email,
     // The same public address as Google Business Profile and BBB.
@@ -167,7 +166,7 @@ export function organizationJsonLd() {
       "Local SEO",
       "Google Business Profile management",
       "Review management",
-      "Business dashboards",
+      "Social media cross-posting",
       "CRM",
     ],
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),

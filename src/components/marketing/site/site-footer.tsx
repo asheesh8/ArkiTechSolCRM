@@ -22,7 +22,7 @@ export function SiteFooter() {
           <div>
             <FooterLogo />
             <p className="mt-7 max-w-[32ch] text-[var(--dim)]">
-              Custom websites, Google Business Profiles and reviews, dashboards, and AEO &amp; GEO builds. Built in Essex Junction, Vermont.
+              Custom websites, Google Business Profiles and reviews, social cross-posting, and AEO &amp; GEO builds. Built in Essex Junction, Vermont.
             </p>
           </div>
 

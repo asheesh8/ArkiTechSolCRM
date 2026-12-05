@@ -11,7 +11,8 @@ import { OFFER_TERMS } from "@/lib/marketing/offers";
 export function PlanCard({ plan }: { plan: Plan }) {
   const { open } = useContact();
   const scoped = plan.features.length === 0;
-  const notIncluded = OFFER_TERMS[plan.slug]?.notIncluded ?? [];
+  const terms = OFFER_TERMS[plan.slug];
+  const notIncluded = terms?.notIncluded ?? [];
 
   return (
     <article
@@ -58,7 +59,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
 
       <div className="min-h-8 flex-1" />
       <button type="button" onClick={open} className={clsx("ak-btn w-full", plan.featured ? "ak-btn-primary" : "ak-btn-ghost")}>
-        {CTA_LABEL}
+        {terms?.contactForQuote ? "Contact us" : CTA_LABEL}
       </button>
     </article>
   );

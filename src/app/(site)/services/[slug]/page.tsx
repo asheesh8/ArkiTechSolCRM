@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const plans = await loadPlans();
   const offers = plans.filter((plan) => SERVICE_OFFERS[service.slug]?.includes(plan.slug));
-  const pricingAnchor = service.slug === "dashboards" ? "dashboards" : offers[0]?.slug;
+  const pricingAnchor = offers[0]?.slug;
   const pricingHref = pricingAnchor ? `/pricing#${pricingAnchor}` : "/pricing";
   const others = services.filter((s) => s.slug !== service.slug);
   const post = service.post;
@@ -67,39 +67,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         wide
         plate={SERVICE_PLATE[service.slug]}
       >
-        <ContactButton />
+        <ContactButton>{service.slug === "ai-search" ? "Contact us" : undefined}</ContactButton>
         <Link href={pricingHref} className="ak-btn ak-btn-ghost">
-          {service.slug === "dashboards" ? "See plans and add-ons" : "See pricing"}
+          {service.slug === "ai-search" ? "Compare plans" : "See pricing"}
         </Link>
       </PageHeader>
 
       <section className="band pb-16 sm:pb-24" aria-labelledby="included">
         <div className="shell">
-          <div className="grid gap-10 border-t border-[var(--rule)] pt-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h2 id="included" className="ak-display h-md">What&apos;s included</h2>
-              <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                {service.includes.map((item) => (
-                  <li key={item} className="flex gap-3 py-3 text-[var(--fg-2)]">
-                    <Check size={17} className="mt-1 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {service.options ? (
-              <div>
-                <h2 className="ak-display h-md">{service.options.title}</h2>
-                <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                  {service.options.items.map((item) => (
-                    <li key={item} className="py-3 text-[var(--fg-2)]">{item}</li>
-                  ))}
-                </ul>
-                <Link href={pricingHref} className="ak-arrow-link mt-5">
-                  See eligible plans <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            ) : null}
+          <div className="max-w-[48rem] border-t border-[var(--rule)] pt-10">
+            <h2 id="included" className="ak-display h-md">What&apos;s included</h2>
+            <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+              {service.includes.map((item) => (
+                <li key={item} className="flex gap-3 py-3 text-[var(--fg-2)]">
+                  <Check size={17} className="mt-1 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

@@ -9,8 +9,8 @@ import { CTA_LABEL, SITE } from "@/lib/marketing/site";
  * on. The page opens at dusk and closes at night.
  */
 export function Closing({
-  title = "Talk to us about your website.",
-  body = "Answer a few quick questions and pick a time that suits you. We'll come to the call with ideas for your business.",
+  title = "Let’s talk about your project.",
+  body = "Share a few details, then pick a time to talk.",
 }: {
   title?: string;
   body?: string;
@@ -33,8 +33,8 @@ export function Closing({
         className="absolute inset-0 -z-10"
         style={{ background: "linear-gradient(to right, rgba(12,17,24,0.94) 0%, rgba(12,17,24,0.8) 38%, rgba(12,17,24,0.25) 75%, rgba(12,17,24,0.1) 100%), linear-gradient(to bottom, rgba(12,17,24,0.7), rgba(12,17,24,0) 40%)" }}
       />
-      <div className="shell flex min-h-[38rem] flex-col justify-center py-28 sm:min-h-[42rem]">
-        <h2 className="ak-display h-hero max-w-[12ch]">{title}</h2>
+      <div className="shell flex min-h-[26rem] flex-col justify-center py-20 sm:py-24">
+        <h2 className="ak-display h-hero max-w-[18ch]">{title}</h2>
         <p className="ak-lede mt-7 max-w-[46ch]">{body}</p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <button type="button" onClick={open} className="ak-btn ak-btn-primary">
@@ -45,9 +45,6 @@ export function Closing({
             <span className="figure">{SITE.phone}</span>
           </a>
         </div>
-        <p className="mt-5 text-sm text-[var(--dim)]">
-          No obligation. Takes about a minute.
-        </p>
       </div>
     </section>
   );
