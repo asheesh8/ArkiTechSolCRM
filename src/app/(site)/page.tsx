@@ -12,9 +12,6 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-// The service prices read the database.
-export const revalidate = 300;
-
 export default function Home() {
   return (
     <>

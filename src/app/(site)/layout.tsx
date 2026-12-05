@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SiteFrame } from "@/components/marketing/site/site-frame";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 import { organizationJsonLd, SHARE_IMAGE, SITE_URL, websiteJsonLd } from "@/lib/marketing/seo";
-import { loadPlans } from "@/lib/marketing/plans";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,11 +20,10 @@ export const metadata: Metadata = {
  * under the shared root layout without either touching the other. The
  * business and website schema ride on every public page.
  */
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const plans = await loadPlans();
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <SiteFrame>
-      <JsonLd data={[organizationJsonLd(plans), websiteJsonLd()]} />
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       {children}
     </SiteFrame>
   );

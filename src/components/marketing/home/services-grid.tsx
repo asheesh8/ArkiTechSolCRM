@@ -5,36 +5,36 @@ import { Plate } from "@/components/marketing/art/plate";
 import { Reveal } from "@/components/marketing/site/reveal";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
 import { services } from "@/lib/services-content";
-import { loadPlans } from "@/lib/marketing/plans";
-import { startingPrice } from "@/lib/marketing/plan-display";
 
 /**
  * Three cells, each carrying the nineteenth-century machine it descends from.
  * The grid is shaped to the plates: the wide elevation gets the wide cell and
  * the tall engine the tall one, whatever order the services are listed in.
  */
-const LAYOUT: Record<string, { cell: string; art: string; tone: "paper" | "raised" | "night"; wideCopy?: boolean }> = {
+const LAYOUT: Record<string, { cell: string; art: string; tone: "paper" | "raised" | "night"; wideCopy?: boolean; detail: string }> = {
   websites: {
     cell: "lg:order-1 lg:col-span-4",
     art: "h-44 lg:absolute lg:inset-y-7 lg:right-7 lg:h-auto lg:w-[46%]",
     tone: "raised",
+    detail: "Mobile-first design and development",
     wideCopy: true,
   },
   "ai-search": {
     cell: "lg:order-2 lg:col-span-2 lg:row-span-2",
     art: "h-56 lg:h-auto lg:min-h-[16rem] lg:flex-1",
     tone: "night",
+    detail: "Search strategy and content built around real questions",
   },
   dashboards: {
     cell: "sm:col-span-2 lg:order-3 lg:col-span-4",
     art: "h-40 lg:absolute lg:inset-y-7 lg:right-7 lg:h-auto lg:w-[40%]",
     tone: "paper",
+    detail: "Overview and CRM included, more dashboards available",
     wideCopy: true,
   },
 };
 
-export async function ServicesGrid() {
-  const plans = await loadPlans();
+export function ServicesGrid() {
   return (
     <section id="services" className="band section">
       <div className="shell">
@@ -50,7 +50,6 @@ export async function ServicesGrid() {
         <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(17rem,auto)] lg:grid-cols-6">
           {services.map((s, i) => {
             const l = LAYOUT[s.slug];
-            const price = startingPrice(s.slug, plans);
             return (
               <Reveal as="li" key={s.slug} delay={i * 70} className={l.cell}>
                 <Link
@@ -75,14 +74,7 @@ export async function ServicesGrid() {
                   </div>
                   <div className="relative z-10 mt-auto flex items-end justify-between gap-6">
                     <p className="text-sm text-[var(--dim)]">
-                      {price.lead}
-                      {price.amount ? (
-                        <>
-                          {" "}
-                          <span className="price text-[1.6rem] text-[var(--fg)]">{price.amount}</span>{" "}
-                          {price.tail}
-                        </>
-                      ) : null}
+                      {l.detail}
                     </p>
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--rule-strong)] transition-colors duration-300 group-hover:border-[var(--lamp)] group-hover:bg-[var(--lamp)] group-hover:text-[var(--ink)]">
                       <ArrowUpRight size={16} aria-hidden="true" />

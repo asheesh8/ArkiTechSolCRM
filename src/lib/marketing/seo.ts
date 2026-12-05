@@ -128,8 +128,7 @@ export function offerJsonLd(plan: PricingPlan) {
 }
 
 /** The business itself. Matches the footer: Burlington, the main line, weekday hours. */
-export function organizationJsonLd(plans: PricingPlan[] = []) {
-  const catalog = plans.filter((p) => p.group === "plans" && p.active !== false);
+export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -160,7 +159,6 @@ export function organizationJsonLd(plans: PricingPlan[] = []) {
       opens: SITE.openingHours.opens,
       closes: SITE.openingHours.closes,
     },
-    priceRange: "$150-$3,000",
     founder: PEOPLE.map(personJsonLd),
     knowsAbout: [
       "Web design",
@@ -173,9 +171,6 @@ export function organizationJsonLd(plans: PricingPlan[] = []) {
       "CRM",
     ],
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
-    ...(catalog.length
-      ? { hasOfferCatalog: { "@type": "OfferCatalog", name: "ArkiTech Solutions plans", itemListElement: catalog.map(offerJsonLd) } }
-      : {}),
   };
 }
 
