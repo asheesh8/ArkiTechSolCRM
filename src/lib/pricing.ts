@@ -1,4 +1,4 @@
-import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD, GROWTH_PARTNERSHIP, REVIEW_READY } from "@/lib/marketing/offers";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD, GROWTH_PARTNERSHIP, GROWTH_POSTING_FEATURES, REVIEW_READY } from "@/lib/marketing/offers";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -37,8 +37,8 @@ export const PRICING_GROUPS = [
 ] as const;
 
 const CUSTOM_PRICING = "Custom pricing";
-const REVIEW_READY_BUNDLE = "Everything in ReviewReady";
-const GROWTH_BLURB = "Send us your business updates once. We’ll format and publish them across the social channels you choose.";
+const GROWTH_FEATURES = ["Everything in ReviewReady", ...GROWTH_POSTING_FEATURES];
+const GROWTH_BLURB = "We write and publish Google Business Profile posts, share them across your social channels, and report back each month.";
 
 export const DEFAULT_PLANS: PricingPlan[] = [
   // ------------------------------------------------------------------- Plans
@@ -72,12 +72,7 @@ export const DEFAULT_PLANS: PricingPlan[] = [
     monthlyCents: 45000,
     onceCents: null,
     priceNote: null,
-    features: [
-      REVIEW_READY_BUNDLE,
-      "Cross-posting to your agreed social channels",
-      "Formatting updates for each channel",
-      "A posting schedule agreed with your team",
-    ],
+    features: GROWTH_FEATURES,
     featured: false,
     active: true,
     sortOrder: 20,
@@ -130,7 +125,7 @@ export function reconcilePricingPlans(rows: PricingPlan[]): PricingPlan[] {
         ...plan,
         name: GROWTH_PARTNERSHIP,
         blurb: GROWTH_BLURB,
-        features: [REVIEW_READY_BUNDLE, ...plan.features.filter((feature) => feature !== REVIEW_READY_BUNDLE)],
+        features: [...new Set([...GROWTH_FEATURES, ...plan.features])],
       };
     }
     if (plan.slug === "ai-search") {

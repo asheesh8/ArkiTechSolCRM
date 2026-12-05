@@ -28,7 +28,7 @@ export function pricingQuestions(): Faq[] {
   return [
     {
       q: "Which plan is right for my business?",
-      a: "ReviewReady covers your website, Google Business Profile, and reviews. Growth Partnership includes everything in ReviewReady and adds social cross-posting. Choose a custom AEO & GEO build for a website designed around questions your customers ask in search.",
+      a: "ReviewReady covers your website, Google Business Profile, and reviews. Growth Partnership adds Google Business Profile posts written for you, social cross-posting, and monthly reporting. Choose a custom AEO & GEO build for a website designed around questions your customers ask in search.",
     },
     {
       q: "Can I cancel?",
@@ -77,7 +77,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
           q: "What does it cost?",
           a: [
             w.reviewReady ? `${REVIEW_READY} is ${w.reviewReady}.` : null,
-            w.growth ? `${GROWTH_PARTNERSHIP} is ${w.growth} and adds social cross-posting.` : null,
+            w.growth ? `${GROWTH_PARTNERSHIP} is ${w.growth} and adds Google Business Profile posts, social cross-posting, and monthly reporting.` : null,
             `Contact us for ${CUSTOM_AEO_BUILD} pricing.`,
           ].filter(Boolean).join(" "),
           link: { href: "/pricing", label: "See every plan" },
@@ -149,7 +149,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
         },
         {
           q: "What does social cross-posting include?",
-          a: "Growth Partnership includes formatting and publishing your business updates across the social channels we agree on. We’ll confirm the channels and schedule with you.",
+          a: "With Growth Partnership, we write and publish posts on your Google Business Profile, adapt them for the social channels we agree on, and send you a report each month.",
           link: { href: "/services/social-cross-posting", label: "How social cross-posting works" },
         },
         {

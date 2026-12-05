@@ -7,6 +7,13 @@
  */
 export const REVIEW_READY = "ReviewReady";
 export const GROWTH_PARTNERSHIP = "Growth Partnership";
+export const GROWTH_POSTING_FEATURES = [
+  "Google Business Profile posts written and published for you",
+  "Cross-posting to your agreed social channels",
+  "Formatting updates for each channel",
+  "A posting schedule agreed with your team",
+  "Monthly reporting on Google Business Profile and social posting",
+];
 
 const PLAN_ANCHORS: Record<string, string> = {
   "growth-partnership": "reviewready",

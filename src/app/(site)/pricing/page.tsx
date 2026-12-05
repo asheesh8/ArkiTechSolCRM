@@ -45,7 +45,7 @@ export default async function PricingPage() {
       <PageHeader
         kicker="Website, Google Business Profile & AEO pricing"
         title="What it costs."
-        lede="Get a website and review management with ReviewReady, or add social cross-posting with Growth Partnership. Contact us for a custom AI search website quote."
+        lede="Get a website and review management with ReviewReady, or add Google Business Profile posts, social cross-posting, and monthly reporting with Growth Partnership."
       >
         <ContactButton />
       </PageHeader>

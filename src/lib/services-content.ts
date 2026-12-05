@@ -5,7 +5,7 @@
  */
 
 import type { Link, Section } from "@/lib/content/types";
-import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD, GROWTH_POSTING_FEATURES } from "@/lib/marketing/offers";
 import type { Faq } from "@/lib/marketing/faq";
 
 export type DemoPost = {
@@ -101,21 +101,17 @@ export const services: Service[] = [
     seo: {
       title: "Social Media Cross-Posting for Small Businesses | ArkiTech",
       h1: "Social media cross-posting for small businesses",
-      description: "Share business updates across your social media accounts with ArkiTech Solutions. Choose your channels and plan your posting schedule with us.",
+      description: "ArkiTech writes and publishes Google Business Profile posts, cross-posts them to your chosen social channels, and provides monthly reporting.",
     },
     tagline: "Share business updates across your social channels",
     summary:
-      "Growth Partnership includes social cross-posting. Send us a business update once and we’ll format and publish it across the channels you choose.",
-    includes: [
-      "Cross-posting to your agreed social channels",
-      "Formatting updates for each channel",
-      "A posting schedule agreed with your team",
-    ],
+      "Growth Partnership includes Google Business Profile posts, social cross-posting, and monthly reporting.",
+    includes: GROWTH_POSTING_FEATURES,
     sections: [
       {
         h2: "How cross-posting works",
         blocks: [
-          { p: "Share updates you want customers to see, such as a completed project, a new service, or a seasonal announcement. We prepare them for your agreed channels and coordinate when they go live." },
+          { p: "Share updates such as a completed project, a new service, or a seasonal announcement. We write and publish the post on your Google Business Profile, adapt it for the social channels we agree on, and report on the activity each month." },
         ],
       },
     ],
