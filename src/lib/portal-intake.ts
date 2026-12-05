@@ -5,7 +5,7 @@ const DEFAULT_INTAKE_URL = "https://arkisolcrm.vercel.app/api/public/intake/arki
 type WebsiteInquiry = {
   name: string;
   email: string;
-  phone: string;
+  phone?: string;
   company?: string;
   message: string;
 };

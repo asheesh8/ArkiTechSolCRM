@@ -47,7 +47,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a Burlington business?",
         blocks: [
           {
-            p: "In a market this competitive, the [Growth Partnership](/pricing) is usually the fit: the website, your Google Business Profile, 30 review requests a month and replies to every review, for $300/month over 12 months. If you want a new site and already have Google covered, the [Custom Website](/services/websites) is a $1,000 build with a monthly plan you can cancel anytime.",
+            p: "In a market this competitive, the [Growth Partnership](/pricing) is usually the fit: the website, your Google Business Profile, 30 review requests a month and replies to every review.",
           },
         ],
       },
@@ -83,7 +83,7 @@ export const TOWNS: TownPageData[] = [
     kicker: "South Burlington, Vermont",
     h1: "Website design in South Burlington, Vermont",
     quickAnswer:
-      "South Burlington is where much of Chittenden County's professional work happens: medical and dental practices, law and accounting offices, the Dorset Street corridor. ArkiTech Solutions builds their websites from nearby Essex Junction, where credibility, accessibility and easy contact matter more than flash. Plans start at a $1,000 custom website.",
+      "South Burlington is where much of Chittenden County's professional work happens: medical and dental practices, law and accounting offices, the Dorset Street corridor. ArkiTech Solutions builds their websites from nearby Essex Junction, where credibility, accessibility and easy contact matter more than flash.",
     local: [
       {
         term: "Trust is the conversion",
@@ -114,7 +114,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a South Burlington practice?",
         blocks: [
           {
-            p: "A practice that relies on Google to bring in new patients or clients usually fits the [Growth Partnership](/pricing): the website plus Google Business Profile management, review requests and replies. A firm that only needs a credible, fast site can start with the [Custom Website](/services/websites), and add dashboards such as Scheduling when you need them.",
+            p: "A practice that relies on Google to bring in new patients or clients usually fits the [Growth Partnership](/pricing): the website plus Google Business Profile management, review requests and replies.",
           },
         ],
       },
@@ -126,7 +126,7 @@ export const TOWNS: TownPageData[] = [
       },
       {
         q: "Can you help with scheduling?",
-        a: "The Scheduling dashboard is an add-on that syncs every calendar you use into one view, so appointments booked in different places show up together. You can add it to either website plan; ask us about it on the call.",
+        a: "The Scheduling dashboard is an add-on that syncs every calendar you use into one view, so appointments booked in different places show up together. You can add it to the Growth Partnership; ask us about it on the call.",
         todo: "confirm which booking tools you connect, and whether online booking is part of the build.",
       },
     ],
@@ -149,7 +149,7 @@ export const TOWNS: TownPageData[] = [
     kicker: "Winooski, Vermont",
     h1: "Website design in Winooski, Vermont",
     quickAnswer:
-      "Winooski packs independent businesses around the Circle and the riverfront: restaurants, studios, salons and shops, mostly owner-run. ArkiTech Solutions builds their websites from nearby Essex Junction, with pages that name Winooski plainly so they aren't buried under Burlington results. Plans start at a $1,000 custom website.",
+      "Winooski packs independent businesses around the Circle and the riverfront: restaurants, studios, salons and shops, mostly owner-run. ArkiTech Solutions builds their websites from nearby Essex Junction, with pages that name Winooski plainly so they aren't buried under Burlington results.",
     local: [
       {
         term: "You get absorbed into Burlington",
@@ -179,7 +179,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a Winooski business?",
         blocks: [
           {
-            p: "If you want the website, your Google listing and your reviews handled without thinking about them, the [Growth Partnership](/pricing) covers all three, with unlimited edits. If you just need a fast site with your hours and menu, the [Custom Website](/services/websites) is a $1,000 build.",
+            p: "If you want the website, your Google listing and your reviews handled without thinking about them, the [Growth Partnership](/pricing) covers all three, with unlimited edits.",
           },
         ],
       },
@@ -213,7 +213,7 @@ export const TOWNS: TownPageData[] = [
     kicker: "Essex & Essex Junction, Vermont",
     h1: "Website design in Essex and Essex Junction, Vermont",
     quickAnswer:
-      "ArkiTech Solutions builds websites for Essex and Essex Junction businesses, most of which book work by phone: trades, home services and contractors. Plans run from a $1,000 custom website to a $300/month Growth Partnership that adds Google Business Profile and review management. Our studio is on West St in Essex Junction.",
+      "ArkiTech Solutions builds websites for Essex and Essex Junction businesses, most of which book work by phone: trades, home services and contractors. Our studio is on West St in Essex Junction.",
     local: [
       {
         term: "The call starts with a search",
@@ -244,7 +244,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits an Essex business?",
         blocks: [
           {
-            p: "If most of your work comes from people finding you on Google, the [Growth Partnership](/pricing) covers the website, your Google Business Profile, review requests and review replies in one plan. If you only need the website and will look after Google yourself, the [Custom Website](/services/websites) is a one-time build with a monthly plan you can cancel anytime.",
+            p: "If most of your work comes from people finding you on Google, the [Growth Partnership](/pricing) covers the website, your Google Business Profile, review requests and review replies in one plan.",
           },
         ],
       },

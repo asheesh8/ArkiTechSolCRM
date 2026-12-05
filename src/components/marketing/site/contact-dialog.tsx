@@ -8,8 +8,6 @@ import { useContact } from "@/components/marketing/site/contact-context";
 import { trackGoogleEvent } from "@/lib/google-tag";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import {
-  BOOKING_BUDGETS,
-  BOOKING_CURRENT_SITE,
   BOOKING_SERVICES,
   BOOKING_TIMELINES,
   BOOKING_URL,
@@ -18,17 +16,15 @@ import {
 } from "@/lib/marketing/booking";
 import { CTA_LABEL, SITE } from "@/lib/marketing/site";
 
-type Step = "service" | "site" | "timeline" | "budget" | "details" | "calendar" | "sent";
+type Step = "service" | "timeline" | "details" | "calendar" | "sent";
 type Status = "idle" | "sending" | "error";
 
-const QUESTIONS: Step[] = ["service", "site", "timeline", "budget", "details"];
+const QUESTIONS: Step[] = ["service", "timeline", "details"];
 const NOT_SURE = "Not sure yet";
 
 const EMPTY = {
   services: [] as string[],
-  currentSite: "",
   timeline: "",
-  budget: "",
   name: "",
   email: "",
   phone: "",
@@ -39,11 +35,7 @@ const EMPTY = {
 };
 
 /**
- * The get-started form. Four quick questions (what, their site today, how
- * soon, what budget), then who they are and their consent to be contacted,
- * then the calendar. The answers post to /api/contact, which emails the
- * studio inbox and files the lead in the ArkiTech Portal, before the calendar
- * opens, so a visitor who never picks a time still reaches us.
+ * The general inquiry form saves the lead before showing the booking calendar.
  */
 export function ContactDialog() {
   const { isOpen, close } = useContact();
@@ -53,7 +45,6 @@ export function ContactDialog() {
   const [status, setStatus] = useState<Status>("idle");
   const heading = useRef<HTMLHeadingElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const advance = useRef<number | undefined>(undefined);
 
   const set = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -64,7 +55,6 @@ export function ContactDialog() {
     } else {
       document.body.style.overflow = "";
       returnFocus.current?.focus?.();
-      window.clearTimeout(advance.current);
       const t = window.setTimeout(() => {
         setStep("service");
         setForm(EMPTY);
@@ -88,18 +78,6 @@ export function ContactDialog() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen, close]);
 
-  function go(next: Step) {
-    window.clearTimeout(advance.current);
-    setStep(next);
-  }
-
-  // Single-answer questions move on by themselves, after a beat to see the tick.
-  function choose(key: "currentSite" | "timeline" | "budget", value: string, next: Step) {
-    set(key, value);
-    window.clearTimeout(advance.current);
-    advance.current = window.setTimeout(() => setStep(next), reduce ? 0 : 240);
-  }
-
   function toggleService(value: string) {
     setForm((f) => {
       if (f.services.includes(value)) return { ...f, services: f.services.filter((s) => s !== value) };
@@ -119,9 +97,7 @@ export function ContactDialog() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           services: form.services,
-          currentSite: form.currentSite,
           timeline: form.timeline,
-          budget: form.budget,
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
@@ -140,11 +116,10 @@ export function ContactDialog() {
         lead_source: "site-contact-form",
         service: form.services.join(", "),
         timeline: form.timeline,
-        budget: form.budget,
       });
       trackMetaEvent("Lead", { content_name: form.services.join(", ") });
       setStatus("idle");
-      go(BOOKING_URL ? "calendar" : "sent");
+      setStep(BOOKING_URL ? "calendar" : "sent");
     } catch {
       setStatus("error");
     }
@@ -260,27 +235,11 @@ export function ContactDialog() {
                           <Option key={s} label={s} multi selected={form.services.includes(s)} onClick={() => toggleService(s)} />
                         ))}
                       </div>
-                      <Nav next={() => go("site")} nextDisabled={!form.services.length} />
-                    </>
-                  ) : step === "site" ? (
-                    <>
-                      <Question heading={heading} title="Do you have a website today?" />
-                      <div role="group" aria-label="Current website" className="mt-5 grid gap-2">
-                        {BOOKING_CURRENT_SITE.map((c) => (
-                          <Option
-                            key={c.value}
-                            label={c.value}
-                            hint={c.hint}
-                            selected={form.currentSite === c.value}
-                            onClick={() => choose("currentSite", c.value, "timeline")}
-                          />
-                        ))}
-                      </div>
-                      <Nav back={() => go("service")} next={() => go("timeline")} nextDisabled={!form.currentSite} />
+                      <Nav next={() => setStep("timeline")} nextDisabled={!form.services.length} />
                     </>
                   ) : step === "timeline" ? (
                     <>
-                      <Question heading={heading} title="How soon do you need it?" />
+                      <Question heading={heading} title="What’s your timeframe?" />
                       <div role="group" aria-label="Timeline" className="mt-5 grid gap-2">
                         {BOOKING_TIMELINES.map((t) => (
                           <Option
@@ -288,33 +247,17 @@ export function ContactDialog() {
                             label={t.value}
                             hint={t.hint}
                             selected={form.timeline === t.value}
-                            onClick={() => choose("timeline", t.value, "budget")}
+                            onClick={() => set("timeline", t.value)}
                           />
                         ))}
                       </div>
-                      <Nav back={() => go("site")} next={() => go("budget")} nextDisabled={!form.timeline} />
-                    </>
-                  ) : step === "budget" ? (
-                    <>
-                      <Question heading={heading} title="What budget are you working with?" hint="A rough range is fine. It shapes what we suggest." />
-                      <div role="group" aria-label="Budget" className="mt-5 grid gap-2">
-                        {BOOKING_BUDGETS.map((b) => (
-                          <Option
-                            key={b.value}
-                            label={b.value}
-                            hint={b.hint}
-                            selected={form.budget === b.value}
-                            onClick={() => choose("budget", b.value, "details")}
-                          />
-                        ))}
-                      </div>
-                      <Nav back={() => go("timeline")} next={() => go("details")} nextDisabled={!form.budget} />
+                      <Nav back={() => setStep("service")} next={() => setStep("details")} nextDisabled={!form.timeline} />
                     </>
                   ) : (
                     <form onSubmit={submit}>
                       <Question heading={heading} title="Who should we talk to?" />
                       <p className="meta mt-2">
-                        {form.services.join(", ")} · {form.currentSite} · {form.timeline} · {form.budget}
+                        {form.services.join(", ")} · {form.timeline}
                       </p>
                       <div className="mt-5 grid gap-5">
                         <div>
@@ -362,12 +305,13 @@ export function ContactDialog() {
                         </div>
                         <div>
                           <label htmlFor="c-msg" className="field-label">
-                            Anything we should know? <span className="font-normal text-[var(--dim)]">(optional)</span>
+                            What would you like to accomplish? <span className="font-normal text-[var(--dim)]">(optional)</span>
                           </label>
                           <textarea
                             id="c-msg"
                             className="field min-h-24 resize-y"
-                            placeholder="What's getting in the way, a site you like, a deadline."
+                            maxLength={4000}
+                            placeholder="Tell us what you’d like to change or what a good outcome would look like."
                             value={form.message}
                             onChange={(e) => set("message", e.target.value)}
                           />
@@ -408,7 +352,7 @@ export function ContactDialog() {
                         </p>
                       ) : null}
                       <Nav
-                        back={() => go("budget")}
+                        back={() => setStep("timeline")}
                         submit
                         nextDisabled={status === "sending"}
                         nextLabel={status === "sending" ? "Sending" : BOOKING_URL ? "Pick a time" : "Send it over"}

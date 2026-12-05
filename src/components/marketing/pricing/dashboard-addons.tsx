@@ -3,7 +3,7 @@ import { plansIn, tidy, type Plan } from "@/lib/marketing/plan-display";
 /**
  * The dashboard add-ons as one strip under the plans, not a second set of
  * cards: they extend a plan, they aren't an offer of their own. Shown on
- * /pricing and on the dashboards service page.
+ * /pricing.
  */
 export function DashboardAddons({ plans }: { plans: Plan[] }) {
   const addons = plansIn(plans, "addons");
@@ -14,7 +14,7 @@ export function DashboardAddons({ plans }: { plans: Plan[] }) {
       <div>
         <h3 className="ak-display text-[1.45rem] leading-tight">Add a dashboard</h3>
         <p className="mt-2 text-sm text-[var(--dim)]">
-          Add any of these to either website plan. Overview and CRM come with every monthly plan.
+          Overview and CRM come with the Growth Partnership. Add any of these when you need them.
         </p>
       </div>
       <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">

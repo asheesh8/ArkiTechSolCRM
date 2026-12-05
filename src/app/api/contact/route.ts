@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingRequest, sendContactEmail } from "@/lib/email";
 import { sendToPortal } from "@/lib/portal-intake";
-import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, CONTACT_SMS_CONSENT_TEXT, PREVIOUS_CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
+import { BOOKING_BUDGETS, BOOKING_CURRENT_SITE, BOOKING_SERVICES, BOOKING_TIMELINES, ENTERPRISE_PROJECT_TYPES, CONTACT_SMS_CONSENT_TEXT, PREVIOUS_CONTACT_SMS_CONSENT_TEXT } from "@/lib/marketing/booking";
 import { checkPhone } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
 
@@ -13,23 +13,51 @@ import { prisma } from "@/lib/prisma";
 
 const oneOf = (values: readonly string[]) => z.string().refine((v) => values.includes(v));
 
-const bookingSchema = z.object({
+const contactFields = {
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
+  // Honeypot.
+  website: z.string().max(200).optional(),
+};
+
+// Keep accepting selections from old forms left open across a deploy.
+const previousServices = ["Growth Partnership", "Custom Websites", "Dashboards & CRM", "AEO & GEO Website Build", "Social Media Cross-Posting"];
+
+const bookingSchema = z.object({
+  ...contactFields,
+  kind: z.literal("booking").default("booking"),
   phone: z.string().trim().min(7).max(40),
   business: z.string().trim().max(160).optional(),
-  services: z.array(oneOf(BOOKING_SERVICES)).min(1).max(BOOKING_SERVICES.length),
-  currentSite: oneOf(BOOKING_CURRENT_SITE.map((c) => c.value)),
+  services: z.array(oneOf([...BOOKING_SERVICES, ...previousServices])).min(1).max(5),
+  currentSite: oneOf(BOOKING_CURRENT_SITE.map((c) => c.value)).optional(),
   timeline: oneOf(BOOKING_TIMELINES.map((t) => t.value)),
-  budget: oneOf(BOOKING_BUDGETS.map((b) => b.value)),
+  budget: oneOf(BOOKING_BUDGETS.map((b) => b.value)).optional(),
   message: z.string().trim().max(4_000).optional(),
   // An older tab may submit the bundled contact checkbox. Only the standalone
   // SMS checkbox qualifies as an SMS opt-in.
   smsOptIn: z.boolean().default(false),
   smsConsentText: z.enum([CONTACT_SMS_CONSENT_TEXT, PREVIOUS_CONTACT_SMS_CONSENT_TEXT]).optional(),
-  // Hidden field. A person never sees it, so anything in it came from a bot.
-  website: z.string().max(200).optional(),
 }).refine((data) => !data.smsOptIn || Boolean(data.smsConsentText));
+
+const enterpriseSchema = z.object({
+  ...contactFields,
+  kind: z.literal("enterprise"),
+  business: z.string().trim().min(1).max(160),
+  projectType: z.enum(ENTERPRISE_PROJECT_TYPES),
+  timeline: z.string().trim().max(120).optional(),
+  briefUrl: z.string().trim().url().max(350).refine((url) => /^https?:\/\//i.test(url)).optional(),
+  message: z.string().trim().min(1).max(1400),
+}).transform((data) => ({
+  ...data,
+  services: [data.projectType],
+  phone: undefined,
+  currentSite: undefined,
+  budget: undefined,
+  smsOptIn: false,
+  smsConsentText: undefined,
+}));
+
+const inquirySchema = z.union([bookingSchema, enterpriseSchema]);
 
 // The dialog before the questionnaire, still open in someone's tab mid-deploy.
 const plainSchema = z.object({
@@ -41,9 +69,9 @@ const plainSchema = z.object({
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
 
-  const booking = bookingSchema.safeParse(body);
-  if (!booking.success) {
-    if (body && typeof body === "object" && "services" in body) {
+  const inquiry = inquirySchema.safeParse(body);
+  if (!inquiry.success) {
+    if (body && typeof body === "object" && ("services" in body || "kind" in body)) {
       return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
     }
     const plain = plainSchema.safeParse(body);
@@ -52,9 +80,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const data = booking.data;
+  const data = inquiry.data;
   if (data.website?.trim()) return NextResponse.json({ ok: true });
 
+  const enterprise = data.kind === "enterprise";
+  const inquiryType = enterprise ? "Enterprise inquiry" : "Website enquiry";
+  const briefUrl = enterprise ? data.briefUrl : undefined;
   const phone = checkPhone(data.phone);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const smsConsentText = data.smsOptIn ? data.smsConsentText : undefined;
@@ -64,30 +95,34 @@ export async function POST(req: Request) {
     smsConsentText
       ? `SMS consent: opted in at ${new Date().toISOString()} from IP ${ip}: "${smsConsentText}"`
       : "SMS consent: no opt-in for this inquiry.",
-    `Looking for: ${data.services.join(", ")}`,
-    `Website today: ${data.currentSite}`,
-    `Timeline: ${data.timeline}`,
-    `Budget: ${data.budget}`,
+    enterprise ? "Enterprise inquiry" : null,
+    `${enterprise ? "Project type" : "Looking for"}: ${data.services.join(", ")}`,
+    data.currentSite ? `Website today: ${data.currentSite}` : null,
+    data.timeline ? `Timeline: ${data.timeline}` : null,
+    data.budget ? `Budget: ${data.budget}` : null,
+    briefUrl ? `Project brief or RFP: ${briefUrl}` : null,
     data.message ? `
 What they said:
 ${data.message}` : null,
-    "They were shown the booking calendar next, so check for a booked call.",
+    enterprise ? null : "They were shown the booking calendar next, so check for a booked call.",
   ]
     .filter(Boolean)
     .join("\n");
 
   const note = [
-    "Get-started form on arkitech-sol.com",
+    `${inquiryType} form on arkitech-sol.com`,
     `Contact: ${data.name}`,
     `Email: ${data.email}`,
-    `Phone: ${phone?.national ?? data.phone}`,
+    data.phone ? `Phone: ${phone.national ?? data.phone}` : null,
     "",
     inquiryDetails,
-  ].join("\n");
+  ].filter((line) => line !== null).join("\n");
 
   // Any one landing is enough: the inbox and the two CRMs back each other up.
   const [mail, lead, portal] = await Promise.allSettled([
     sendBookingRequest({
+      enterprise,
+      briefUrl,
       name: data.name,
       email: data.email,
       phone: phone?.national ?? data.phone,
@@ -104,12 +139,12 @@ ${data.message}` : null,
     prisma.lead.create({
       data: {
         businessName: data.business || `${data.name} (website enquiry)`,
-        category: "Website enquiry",
+        category: inquiryType,
         email: data.email,
         phone: phone?.e164 ?? data.phone,
         status: "NEW",
         priority: "PRIORITY",
-        source: "website-booking",
+        source: enterprise ? "website-enterprise" : "website-booking",
         notes: note,
       },
       select: { id: true },
@@ -125,7 +160,7 @@ ${data.message}` : null,
 
   for (const [label, result] of [["email", mail], ["lead", lead], ["ArkiTech Portal", portal]] as const) {
     if (result.status === "rejected") {
-      console.error(`[Booking request] ${label} failed:`, result.reason instanceof Error ? result.reason.message : "unknown error");
+      console.error(`[Website inquiry] ${label} failed:`, result.reason instanceof Error ? result.reason.message : "unknown error");
     }
   }
   if (mail.status === "rejected" && lead.status === "rejected" && portal.status === "rejected") {

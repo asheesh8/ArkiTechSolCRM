@@ -7,14 +7,14 @@ import { ContactButton } from "@/components/marketing/site/contact-context";
 import { GROUPS, loadPlans } from "@/lib/marketing/plans";
 import { plansIn } from "@/lib/marketing/plan-display";
 import { breadcrumbJsonLd, faqJsonLd, offerJsonLd, pageMetadata, SITE_URL } from "@/lib/marketing/seo";
-import { pricingQuestions, priceWords } from "@/lib/marketing/faq";
+import { pricingQuestions } from "@/lib/marketing/faq";
 import { OwnerTodo } from "@/components/marketing/site/owner-todo";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 
 export const metadata = pageMetadata({
   title: "Website, Google Business Profile & AEO Pricing | ArkiTech",
   description:
-    "ArkiTech pricing: a $300/month Growth Partnership for 12 months, a $1,000 website plus $150/month, and a $3,000 AEO & GEO build, with dashboards to add on.",
+    "Compare ArkiTech’s Growth Partnership, Social Media Cross-Posting, and AEO & GEO Website Build. See current rates, what’s included, and available dashboards.",
   path: "/pricing",
 });
 
@@ -27,7 +27,6 @@ export default async function PricingPage() {
   const all = await loadPlans();
   const plans = plansIn(all, "plans");
   const [planGroup] = GROUPS;
-  const w = priceWords(all);
   const questions = pricingQuestions(all);
   return (
     <>
@@ -48,13 +47,7 @@ export default async function PricingPage() {
       <PageHeader
         kicker="Website, Google Business Profile & AEO pricing"
         title="What it costs."
-        lede={
-          <p>
-            ArkiTech has three plans: {w.partner} for 12 months (website, Google Business Profile, reviews), a {w.siteBuild} website with{" "}
-            {w.siteMonthly} you can cancel anytime, and a {w.aeo}{" "}AEO (answer engine optimization) &amp; GEO (generative engine optimization)
-            build. More dashboards can be added to either website plan.
-          </p>
-        }
+        lede="Compare website and local marketing, social media cross-posting, and AI search. Each plan lists what’s included and what it costs."
       >
         <ContactButton />
       </PageHeader>

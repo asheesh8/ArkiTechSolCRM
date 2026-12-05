@@ -5,7 +5,7 @@ import { Plate } from "@/components/marketing/art/plate";
 import { Reveal } from "@/components/marketing/site/reveal";
 import { Closing } from "@/components/marketing/site/closing";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
-import { servicesWithPosts } from "@/lib/services-content";
+import { blogTopics } from "@/lib/services-content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 });
 
 export default function BlogIndex() {
-  const [lead, ...rest] = servicesWithPosts;
+  const [lead, ...rest] = blogTopics;
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Blog", path: "/blog" }])} />

@@ -44,7 +44,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/industries/real-estate", label: "Websites for real estate agents and brokerages" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-11",
@@ -80,7 +80,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/service-areas/burlington", label: "Website design in Burlington" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-11",
@@ -116,7 +116,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/industries/restaurants", label: "Websites for restaurants" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-11",
@@ -190,7 +190,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/industries/nonprofits", label: "Websites for nonprofits" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-11",
@@ -233,7 +233,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/industries/cleaning-companies", label: "Websites for cleaning companies" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-11",
@@ -271,7 +271,7 @@ export const CASE_STUDIES: CaseStudyData[] = [
     ],
     related: [
       { href: "/industries/nonprofits", label: "Websites for nonprofits" },
-      { href: "/services/websites", label: "Custom website design" },
+      { href: "/pricing#growth-partnership", label: "Growth Partnership website plan" },
       { href: "/work", label: "All client work" },
     ],
     published: "2026-11-16",

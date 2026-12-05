@@ -31,14 +31,14 @@ export const PRICING_GROUPS = [
     key: "plans",
     label: "Plans",
     blurb:
-      "Three plans: a 12-month Growth Partnership, a custom website on its own, or an AEO & GEO website build.",
+      "Compare the Growth Partnership, Social Media Cross-Posting, and the AEO & GEO Website Build.",
   },
   {
     key: "addons",
     label: "Dashboard add-ons",
     // Every dashboard is listed without a price, by the owner's decision (2026-11-11).
     blurb:
-      "The Overview and CRM dashboards come with the monthly plans. Add any of these to either website plan when you need them.",
+      "Overview and CRM come with the Growth Partnership. Add dashboards as needed.",
   },
 ] as const;
 
@@ -49,10 +49,10 @@ export const DEFAULT_PLANS: PricingPlan[] = [
     group: "plans",
     name: "Growth Partnership",
     blurb:
-      "A 12-month partnership: we build your website, keep it fast, make your edits, and manage your Google Business Profile and reviews.",
+      "We build your website, keep it fast, make your edits, and manage your Google Business Profile and reviews.",
     monthlyCents: 30000,
     onceCents: null,
-    priceNote: "12-month contract",
+    priceNote: null,
     features: [
       "Custom website, designed and built by us",
       "PageSpeed 90+ mobile guarantee, so the site is fast on phones",
@@ -68,21 +68,17 @@ export const DEFAULT_PLANS: PricingPlan[] = [
     sortOrder: 10,
   },
   {
-    slug: "custom-website",
+    slug: "social-cross-posting",
     group: "plans",
-    name: "Custom Website",
-    blurb:
-      "A custom website for a $1,000 build, with a $150/month plan you can cancel anytime. You don't have to host with us.",
-    monthlyCents: 15000,
-    onceCents: 100000,
-    // TODO(owner): confirm whether the $150/month plan is optional or required. The site has said optional.
-    priceNote: "Monthly plan optional, cancel anytime",
+    name: "Social Media Cross-Posting",
+    blurb: "Send us your business updates once, and we’ll format and publish them across your agreed social channels.",
+    monthlyCents: 45000,
+    onceCents: null,
+    priceNote: null,
     features: [
-      "Custom website design and build",
-      "$150/month plan, cancel anytime",
-      "Monthly plan includes the Overview and CRM dashboards",
-      "More dashboards available when you need them",
-      "No requirement to host with us",
+      "Cross-posting to your agreed social channels",
+      "Formatting updates for each channel",
+      "A posting schedule agreed with your team",
     ],
     featured: false,
     active: true,
@@ -164,15 +160,26 @@ export const DEFAULT_PLANS: PricingPlan[] = [
   },
 ];
 
-/**
- * Whether saved rows belong to the current offer lineup. The table can still
- * hold an older lineup (websites, receptionist, systems, growth, advisory
- * tabs); showing it would put retired offers back on the site, so until an
- * owner saves the new plans from settings the defaults win.
- */
-export function isCurrentLineup(plans: { group: string }[]) {
-  const groups: readonly string[] = PRICING_GROUPS.map((g) => g.key);
-  return plans.length > 0 && plans.every((p) => groups.includes(p.group));
+const RETIRED_PLAN = "custom-website";
+const SOCIAL_PLAN = DEFAULT_PLANS.find((p) => p.slug === "social-cross-posting")!;
+
+/** Reconcile saved pricing from before the social package was introduced. */
+export function reconcilePricingPlans(rows: PricingPlan[]): PricingPlan[] {
+  if (rows.length === 0 || rows.some((p) => !PRICING_GROUPS.some((g) => g.key === p.group))) {
+    return DEFAULT_PLANS;
+  }
+
+  const plans = rows.filter((p) => p.slug !== RETIRED_PLAN).map((p) =>
+    p.slug === "growth-partnership"
+      ? {
+          ...p,
+          blurb: p.blurb.replace(/^A 12-month partnership:\s*we\b/i, "We"),
+          priceNote: /^12[- ]month/i.test(p.priceNote ?? "") ? null : p.priceNote,
+        }
+      : p,
+  );
+  if (!plans.some((p) => p.slug === SOCIAL_PLAN.slug)) plans.push(SOCIAL_PLAN);
+  return plans.sort((a, b) => a.group.localeCompare(b.group) || a.sortOrder - b.sortOrder);
 }
 
 export function formatMoney(cents: number) {
@@ -196,27 +203,9 @@ export function formatMoney(cents: number) {
 export async function getPricingPlans(): Promise<PricingPlan[]> {
   try {
     const rows = await prisma.pricingPlan.findMany({
-      where: { active: true },
       orderBy: [{ group: "asc" }, { sortOrder: "asc" }],
     });
-    if (rows.length === 0) return DEFAULT_PLANS;
-    const plans = rows.map((row) => ({
-      slug: row.slug,
-      group: row.group,
-      name: row.name,
-      blurb: row.blurb,
-      monthlyCents: row.monthlyCents,
-      onceCents: row.onceCents,
-      priceNote: row.priceNote,
-      features: row.features,
-      featured: row.featured,
-      active: row.active,
-      sortOrder: row.sortOrder,
-    }));
-
-    if (!isCurrentLineup(plans)) return DEFAULT_PLANS;
-
-    return plans;
+    return reconcilePricingPlans(rows).filter((plan) => plan.active);
   } catch {
     return DEFAULT_PLANS;
   }

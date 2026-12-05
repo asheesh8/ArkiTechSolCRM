@@ -51,17 +51,20 @@ export async function sendBookingRequest(opts: {
   business?: string;
   services: string[];
   currentSite?: string;
-  timeline: string;
-  budget: string;
+  timeline?: string;
+  budget?: string;
+  enterprise?: boolean;
+  briefUrl?: string;
   message?: string;
   smsConsentText?: string;
 }) {
   const rows: Array<[string, string | undefined]> = [
-    ["Looking for", opts.services.join(", ")],
+    [opts.enterprise ? "Project type" : "Looking for", opts.services.join(", ")],
     ["Website today", opts.currentSite],
     ["Timeline", opts.timeline],
     ["Budget", opts.budget],
-    ["Business", opts.business],
+    ["Project brief or RFP", opts.briefUrl],
+    [opts.enterprise ? "Organization" : "Business", opts.business],
     ["Email", opts.email],
     ["Phone", opts.phone],
     ["SMS consent", opts.smsConsentText || "No opt-in for this inquiry"],
@@ -70,10 +73,12 @@ export async function sendBookingRequest(opts: {
     from: FROM,
     to: STUDIO_INBOX,
     replyTo: opts.email,
-    subject: `[ArkiTech] New lead: ${opts.name} (${opts.services.join(", ")}, ${opts.timeline.toLowerCase()})`,
+    subject: opts.enterprise
+      ? `[ArkiTech] Enterprise inquiry: ${opts.business}`
+      : `[ArkiTech] New lead: ${opts.name} (${[opts.services.join(", "), opts.timeline?.toLowerCase()].filter(Boolean).join(", ")})`,
     html: base(`
-<h1>New lead from the website</h1>
-<p>${esc(opts.name)} submitted a website inquiry. If a calendar invite follows, it comes from the booking page; reply here to reach them directly.</p>
+<h1>${opts.enterprise ? "Enterprise inquiry" : "New lead from the website"}</h1>
+<p>${esc(opts.name)} submitted an inquiry. ${opts.enterprise ? "Reply here to follow up about their project." : "If a calendar invite follows, it comes from the booking page. Reply here to reach them directly."}</p>
 <div class="info">
 ${rows.filter(([, v]) => v).map(([k, v], i) => `  <p${i ? ' style="margin-top:8px"' : ""}><strong>${k}:</strong> ${esc(v!)}</p>`).join("\n")}
 </div>

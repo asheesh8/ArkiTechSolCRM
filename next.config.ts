@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
         destination: "https://arkitech-sol.com/:path*",
         permanent: true,
       },
+      { source: "/services/websites", destination: "/pricing#growth-partnership", permanent: true },
       { source: "/services/growth-partnership", destination: "/pricing", permanent: true },
       { source: "/services/brand-seo", destination: "/pricing", permanent: true },
       { source: "/services/crm-portals", destination: "/services/dashboards", permanent: true },

@@ -3,8 +3,8 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser, isOwner } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { pricingPlansSchema } from "@/lib/schemas";
-import { DEFAULT_PLANS, isCurrentLineup } from "@/lib/pricing";
-import { SERVICE_PLAN } from "@/lib/marketing/plan-display";
+import { reconcilePricingPlans } from "@/lib/pricing";
+import { services } from "@/lib/services-content";
 
 // The public pricing table, editable by owners.
 //
@@ -64,11 +64,11 @@ export async function GET() {
     );
   }
 
-  // Nobody has saved the current lineup yet, so hand back the same defaults the
-  // site is showing rather than an empty editor (or retired plans) that look
-  // like the prices changed. Saving replaces whatever older rows are there.
-  const current = isCurrentLineup(rows);
-  return noStore(NextResponse.json({ plans: current ? rows : DEFAULT_PLANS, seeded: current }));
+  // Show current offers in the editor while keeping any saved plan edits.
+  const plans = reconcilePricingPlans(rows);
+  const savedSlugs = new Set(rows.map((row) => row.slug));
+  const seeded = plans.every((plan) => savedSlugs.has(plan.slug));
+  return noStore(NextResponse.json({ plans, seeded }));
 }
 
 export async function PUT(request: Request) {
@@ -125,7 +125,7 @@ export async function PUT(request: Request) {
 
   // Push the change out now instead of waiting for the 5-minute window.
   revalidatePath("/pricing");
-  for (const serviceSlug of Object.keys(SERVICE_PLAN)) revalidatePath(`/services/${serviceSlug}`);
+  for (const service of services) revalidatePath(`/services/${service.slug}`);
 
   return noStore(NextResponse.json({ ok: true, count: plans.length }));
 }

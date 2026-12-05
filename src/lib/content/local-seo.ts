@@ -55,7 +55,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
         h2: "What does ArkiTech's Growth Partnership include?",
         blocks: [
           {
-            p: "The [Growth Partnership](/pricing) is $300/month for 12 months. It includes a custom website, Google Business Profile management, replies to your Google reviews, 30 review requests a month, unlimited edits, and a PageSpeed 90+ mobile guarantee so the site is fast for visitors on phones.",
+            p: "The [Growth Partnership](/pricing#growth-partnership) includes a custom website, Google Business Profile management, replies to your Google reviews, 30 review requests a month, unlimited edits, and a PageSpeed 90+ mobile guarantee so the site is fast for visitors on phones.",
           },
           { todo: "list exactly what profile management includes each month (posts, photo updates, Q&A, hours checks) so this section can say it." },
         ],

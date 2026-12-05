@@ -1,12 +1,18 @@
-import { services } from "@/lib/services-content";
-
 /**
  * The questions the get-started form asks before the calendar. The dialog
  * renders these and /api/contact accepts only these, so a changed option is
  * one edit here.
  */
-export const BOOKING_SERVICES = ["Growth Partnership", ...services.map((s) => s.name), "Not sure yet"];
+export const BOOKING_SERVICES = ["Website", "Marketing", "Visibility", "Not sure yet"] as const;
 
+export const ENTERPRISE_PROJECT_TYPES = [
+  "Website redesign or migration",
+  "Portal or internal tool",
+  "Systems integration",
+  "Other or still scoping",
+] as const;
+
+// Accepted from forms left open before the general intake was shortened.
 export const BOOKING_CURRENT_SITE = [
   { value: "No website yet", hint: null },
   { value: "Yes, but it needs work", hint: "Slow, dated, or not bringing in leads" },
@@ -14,10 +20,10 @@ export const BOOKING_CURRENT_SITE = [
 ] as const;
 
 export const BOOKING_TIMELINES = [
-  { value: "As soon as possible", hint: "It's costing us now" },
-  { value: "Within a month", hint: "We have a date in mind" },
-  { value: "In 1-3 months", hint: "Planning ahead" },
-  { value: "Just exploring", hint: "Getting a sense of options and cost" },
+  { value: "As soon as possible", hint: null },
+  { value: "Within a month", hint: null },
+  { value: "In 1-3 months", hint: null },
+  { value: "Just exploring", hint: null },
 ] as const;
 
 export const BOOKING_BUDGETS = [

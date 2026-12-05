@@ -5,14 +5,9 @@ import { ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
 import { PageHeader } from "@/components/marketing/site/page-header";
 import { ContactButton } from "@/components/marketing/site/contact-context";
 import { Plate } from "@/components/marketing/art/plate";
-import { Reveal } from "@/components/marketing/site/reveal";
 import { Closing } from "@/components/marketing/site/closing";
-import { PlanCard } from "@/components/marketing/pricing/plan-card";
-import { SpeedProof } from "@/components/marketing/proof/speed-proof";
-import { DashboardAddons } from "@/components/marketing/pricing/dashboard-addons";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
 import { loadPlans } from "@/lib/marketing/plans";
-import { money, planFor, plansIn, startingPrice } from "@/lib/marketing/plan-display";
 import { getService, services } from "@/lib/services-content";
 import { SERVICE_OFFERS } from "@/lib/marketing/offers";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
@@ -39,13 +34,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = getService(slug);
   if (!service) notFound();
 
-  const plansAll = await loadPlans();
-  const price = startingPrice(service.slug, plansAll);
-  // Each service quotes only itself. The partnership that bundles the website
-  // and dashboards gets one line pointing at /pricing, not a comparison table.
-  const own = planFor(service.slug, plansAll);
-  const partnership = plansIn(plansAll, "plans").find((p) => p.slug === "growth-partnership");
-  const bundled = partnership && service.slug !== "ai-search";
+  const plans = await loadPlans();
+  const offers = plans.filter((plan) => SERVICE_OFFERS[service.slug]?.includes(plan.slug));
+  const pricingAnchor = service.slug === "dashboards" ? "dashboards" : offers[0]?.slug;
+  const pricingHref = pricingAnchor ? `/pricing#${pricingAnchor}` : "/pricing";
   const others = services.filter((s) => s.slug !== service.slug);
   const post = service.post;
 
@@ -59,9 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             name: service.name,
             description: service.summary,
             path,
-            offers: (SERVICE_OFFERS[service.slug] ?? [])
-              .map((slug) => plansAll.find((p) => p.slug === slug && p.active !== false))
-              .filter((p) => p != null),
+            offers,
           }),
           breadcrumbJsonLd([
             { name: "Services", path: "/services" },
@@ -72,88 +62,61 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       />
       <PageHeader
         back={{ href: "/services", label: "All services" }}
-        kicker={service.seo.h1}
         title={service.name}
-        lede={
-          <>
-            <p className="font-medium text-[var(--accent-text)]">{service.tagline}.</p>
-            <p className="mt-3">{service.summary}</p>
-          </>
-        }
+        lede={service.summary}
+        wide
         plate={SERVICE_PLATE[service.slug]}
       >
         <ContactButton />
-        <a href="#cost" className="text-sm text-[var(--dim)] hover:text-[var(--fg)]">
-          {price.lead}
-          {price.amount ? (
-            <>
-              {" "}
-              <span className="price text-[1.45rem] text-[var(--fg)]">{price.amount}</span> {price.tail}
-            </>
-          ) : null}
-          <span aria-hidden="true"> ↓</span>
-        </a>
+        <Link href={pricingHref} className="ak-btn ak-btn-ghost">
+          {service.slug === "dashboards" ? "See plans and add-ons" : "See pricing"}
+        </Link>
       </PageHeader>
 
-      <section className="band pb-20 sm:pb-28">
-        <div className="shell grid gap-10 border-t border-[var(--rule)] pt-14 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
-          <h2 className="ak-display h-md">What&apos;s included</h2>
-          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
-            {service.includes.map((item, i) => (
-              <Reveal as="li" key={item} delay={i * 40} className="flex gap-3 border-b border-[var(--rule)] pb-4 text-[1.02rem]">
-                <Check size={17} className="mt-1 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                {item}
-              </Reveal>
-            ))}
-          </ul>
+      <section className="band pb-16 sm:pb-24" aria-labelledby="included">
+        <div className="shell">
+          <div className="grid gap-10 border-t border-[var(--rule)] pt-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 id="included" className="ak-display h-md">What&apos;s included</h2>
+              <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-3 py-3 text-[var(--fg-2)]">
+                    <Check size={17} className="mt-1 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {service.options ? (
+              <div>
+                <h2 className="ak-display h-md">{service.options.title}</h2>
+                <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                  {service.options.items.map((item) => (
+                    <li key={item} className="py-3 text-[var(--fg-2)]">{item}</li>
+                  ))}
+                </ul>
+                <Link href={pricingHref} className="ak-arrow-link mt-5">
+                  See eligible plans <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
       {service.sections?.length ? (
-        <section className="band pb-20 sm:pb-28">
+        <div className="band-2 section-tight">
           <div className="shell max-w-[48rem]">
             <Sections sections={service.sections} />
           </div>
-        </section>
-      ) : null}
-
-      {service.slug === "websites" ? <SpeedProof /> : null}
-
-      <section id="cost" className="band section scroll-mt-24">
-        <div className="shell">
-          <h2 className="ak-display h-lg max-w-[18ch]">
-            {service.slug === "dashboards" ? "Which dashboards can I add?" : "What it costs"}
-          </h2>
-          {service.slug === "dashboards" ? (
-            <div className="mt-10">
-              <DashboardAddons plans={plansAll} />
-            </div>
-          ) : own ? (
-            <div className="mt-10 max-w-[30rem]">
-              <PlanCard plan={own} />
-            </div>
-          ) : null}
-          {bundled && partnership.monthlyCents != null ? (
-            <p className="mt-8 max-w-[60ch] text-[var(--fg-2)]">
-              {service.slug === "websites"
-                ? "Want the website, the dashboards and your Google Business Profile looked after together? The "
-                : "The Overview and CRM dashboards also come with the "}
-              <Link href="/pricing" className="text-link text-[var(--fg)]">
-                {partnership.name}
-              </Link>
-              {service.slug === "websites"
-                ? ` bundles them for ${money(partnership.monthlyCents)} a month.`
-                : `, at ${money(partnership.monthlyCents)} a month.`}
-            </p>
-          ) : null}
         </div>
-      </section>
+      ) : null}
 
       {service.faqs?.length || service.related?.length ? (
         <section className="band section-tight">
-          <div className="shell grid max-w-[48rem] gap-14">
+          <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
             {service.faqs?.length ? <FaqBlock items={service.faqs} /> : null}
-            {service.related?.length ? <Related links={service.related} title={`Guides related to ${service.name}`} /> : null}
+            {service.related?.length ? <Related links={service.related} title="Related guides" /> : null}
           </div>
         </section>
       ) : null}

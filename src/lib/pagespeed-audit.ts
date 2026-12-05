@@ -2,7 +2,7 @@
  * Our own PageSpeed Insights result.
  *
  * Shared by the scorecard on /services/brand-seo and the speed guarantee on
- * /services/websites so the two can never quote different numbers.
+ * the guarantee copy.
  *
  * These are REAL MEASURED FIGURES and must stay that way — both pages argue
  * that you don't have to take our word for it, which is worth nothing the

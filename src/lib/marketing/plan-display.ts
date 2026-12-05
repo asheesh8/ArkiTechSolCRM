@@ -33,28 +33,3 @@ export function tidy(text: string) {
 export function plansIn(plans: Plan[], group: GroupKey) {
   return plans.filter((p) => p.group === group && p.active !== false);
 }
-
-/** Which plan each service page quotes and shows first. */
-export const SERVICE_PLAN: Record<string, string> = {
-  websites: "custom-website",
-  "ai-search": "ai-search",
-  dashboards: "dashboard-analytics",
-};
-
-export function planFor(serviceSlug: string, plans: Plan[]) {
-  const slug = SERVICE_PLAN[serviceSlug];
-  return plans.find((p) => p.slug === slug && p.active !== false);
-}
-
-/** The "from" line a service quotes, derived from whatever plans are live. */
-export function startingPrice(serviceSlug: string, plans: Plan[]): { lead: string; amount?: string; tail?: string } {
-  const p = planFor(serviceSlug, plans);
-  if (!p) return { lead: "See pricing" };
-  // Dashboards are listed without prices.
-  if (p.group === "addons") return { lead: "Overview and CRM included, more dashboards available" };
-  if (p.onceCents != null) {
-    return { lead: "", amount: money(p.onceCents), tail: p.monthlyCents != null ? "one time, monthly plan optional" : "one time" };
-  }
-  if (p.monthlyCents != null) return { lead: "", amount: money(p.monthlyCents), tail: "a month" };
-  return { lead: p.priceNote ? tidy(p.priceNote) : "See pricing" };
-}

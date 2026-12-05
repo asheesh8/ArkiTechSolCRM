@@ -13,14 +13,13 @@ export type Faq = { q: string; a: string; link?: { href: string; label: string }
 const find = (plans: Plan[], slug: string) => plans.find((p) => p.slug === slug && p.active !== false);
 
 /** Live prices, read from the pricing table, as the words the answers use. */
-export function priceWords(plans: Plan[]) {
+function priceWords(plans: Plan[]) {
   const partner = find(plans, "growth-partnership");
-  const site = find(plans, "custom-website");
+  const social = find(plans, "social-cross-posting");
   const aeo = find(plans, "ai-search");
   return {
     partner: partner?.monthlyCents != null ? `${money(partner.monthlyCents)}/month` : "the Growth Partnership price",
-    siteBuild: site?.onceCents != null ? money(site.onceCents) : "the Custom Website price",
-    siteMonthly: site?.monthlyCents != null ? `${money(site.monthlyCents)}/month` : "the monthly plan",
+    social: social?.monthlyCents != null ? `${money(social.monthlyCents)}/month` : "the current cross-posting rate",
     aeo: aeo?.onceCents != null ? money(aeo.onceCents) : "the AEO & GEO build price",
     addonNames: plansIn(plans, "addons").map((p) => p.name),
   };
@@ -32,21 +31,19 @@ export function pricingQuestions(plans: Plan[]): Faq[] {
   return [
     {
       q: "Which plan is right for my business?",
-      a: `If you want a new website plus someone to run your Google Business Profile and ask customers for reviews, choose the Growth Partnership at ${w.partner} for 12 months. If you only need a website and will handle Google yourself, choose the Custom Website: ${w.siteBuild} to build, plus ${w.siteMonthly} you can cancel anytime. If you want pages written to be found and cited by answer engines like ChatGPT, choose the ${w.aeo} AEO & GEO Website Build.`,
+      a: "Choose the Growth Partnership for a website, Google Business Profile management, and review support. Choose Social Media Cross-Posting to publish business updates across your social channels, or the AEO & GEO Website Build for pages written to answer customer questions in AI search.",
     },
     {
       q: "Can I cancel?",
-      a: `The Growth Partnership is a 12-month contract. The Custom Website's ${w.siteMonthly} plan can be cancelled anytime. The AEO & GEO Website Build is a one-time ${w.aeo} project, so there is nothing to cancel once it's delivered. Whichever plan you pick, the terms are agreed in writing before any work starts.`,
-      todo: "say what happens if a Growth Partnership client wants to leave before 12 months, and at the end of the term.",
+      a: "Cancellation terms for monthly services are covered in your written proposal before work starts. The AEO & GEO Website Build is a one-time project.",
     },
     {
       q: "Do I own my website?",
-      a: "With the Custom Website you don't have to host with us, so the site can live wherever you choose. After the AEO & GEO Website Build, you pick one of our hosting plans or own the site outright. Either way, you decide where the site lives.",
-      todo: "confirm who owns the site, domain and content under the Growth Partnership, during and after the 12 months.",
+      a: "After an AEO & GEO Website Build, you can choose a hosting plan or take ownership of the site outright. For Growth Partnership projects, ownership is covered in the written agreement.",
     },
     {
       q: "Do I have to host with you?",
-      a: "No. The Custom Website has no requirement to host with us, so you can keep the site wherever suits you. After an AEO & GEO Website Build you can choose a hosting plan with us or take the site and own it outright.",
+      a: "After an AEO & GEO Website Build, you can choose a hosting plan with us or take the site and host it elsewhere. Growth Partnership hosting details are covered in the written agreement.",
       todo: "confirm hosting is included in the Growth Partnership, and say so here.",
     },
     {
@@ -82,7 +79,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "What does it cost?",
-          a: `There are three plans. The Growth Partnership is ${w.partner} for 12 months: website, Google Business Profile management, review requests and replies, and the Overview and CRM dashboards. The Custom Website is ${w.siteBuild} to build plus ${w.siteMonthly}, cancel anytime. The AEO & GEO Website Build is ${w.aeo} one time. More dashboards can be added to either website plan.`,
+          a: `Growth Partnership is ${w.partner}, Social Media Cross-Posting is ${w.social}, and the AEO & GEO Website Build is ${w.aeo} as a one-time project.`,
           link: { href: "/pricing", label: "See every plan" },
         },
         { ...pick(pricing, "Which plan is right for my business?"), link: { href: "/pricing", label: "Compare the plans" } },
@@ -94,7 +91,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         { ...pick(pricing, "Can I cancel?"), link: { href: "/pricing", label: "Plan terms" } },
         { ...pick(pricing, "Do I own my website?"), link: { href: "/pricing", label: "Plan terms" } },
-        { ...pick(pricing, "Do I have to host with you?"), link: { href: "/services/websites", label: "The Custom Website" } },
+        { ...pick(pricing, "Do I have to host with you?"), link: { href: "/pricing#growth-partnership", label: "Growth Partnership" } },
       ],
     },
     {
@@ -145,9 +142,9 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
         {
           q: "Do you use WordPress, Wix, or a page builder?",
           a: "No. Everything is hand-written. A builder ships the code for every feature it might ever need on every page, whether you use it or not, and your visitors pay for that on every load. It's the main reason builder sites are slow on phones.",
-          link: { href: "/services/websites", label: "Custom website design" },
+          link: { href: "/pricing#growth-partnership", label: "Growth Partnership" },
         },
-        { ...pick(pricing, "What does the PageSpeed guarantee mean?"), link: { href: "/services/websites", label: "Custom website design" } },
+        { ...pick(pricing, "What does the PageSpeed guarantee mean?"), link: { href: "/pricing#growth-partnership", label: "Growth Partnership" } },
         {
           q: "How long does a build take?",
           a: "Two to four weeks for a standard site, from the first call to launch. The variable is almost never us. It's how quickly we get your photos, your service list, and your feedback on the first draft. Larger builds, like the AEO & GEO build of up to 200 pages, take longer.",
@@ -155,7 +152,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
         },
         {
           q: "What are the dashboards?",
-          a: `The Overview and CRM dashboards come with the Growth Partnership and the Custom Website's monthly plan: every lead and client in one place, and the business at a glance. You can also add Analytics, Finance, an AI Assistant and Scheduling to either website plan.`,
+          a: "The Growth Partnership includes Overview and CRM dashboards. Analytics, Finance, AI Assistant, and Scheduling are available as add-ons.",
           link: { href: "/services/dashboards", label: "Dashboards & CRM" },
         },
       ],

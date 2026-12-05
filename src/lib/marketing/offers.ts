@@ -15,14 +15,6 @@ export type OfferTerms = {
 };
 
 export const OFFER_TERMS: Record<string, OfferTerms> = {
-  "growth-partnership": {
-    termMonths: 12,
-  },
-  "custom-website": {
-    cancelAnytime: true,
-    notIncluded: ["Google Business Profile management", "Review requests and review replies"],
-    hosting: "No requirement to host with us.",
-  },
   "ai-search": {
     ownership: "After the build, pick a hosting plan or own the site outright.",
   },
@@ -30,7 +22,7 @@ export const OFFER_TERMS: Record<string, OfferTerms> = {
 
 /** The plan slugs each service page offers, in the order its Offer schema lists them. */
 export const SERVICE_OFFERS: Record<string, string[]> = {
-  websites: ["custom-website", "growth-partnership"],
+  "social-cross-posting": ["social-cross-posting"],
   "ai-search": ["ai-search"],
   // Dashboards are listed without prices, so the page carries no Offer for them.
   dashboards: [],

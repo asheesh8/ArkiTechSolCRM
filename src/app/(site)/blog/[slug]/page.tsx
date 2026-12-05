@@ -6,7 +6,7 @@ import { Plate } from "@/components/marketing/art/plate";
 import { ContactButton } from "@/components/marketing/site/contact-context";
 import { Closing } from "@/components/marketing/site/closing";
 import { PLATES, SERVICE_PLATE } from "@/lib/marketing/art";
-import { getPost, servicesWithPosts } from "@/lib/services-content";
+import { getPost, blogTopics } from "@/lib/services-content";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 import { articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
@@ -14,7 +14,7 @@ const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export function generateStaticParams() {
-  return servicesWithPosts.map((s) => ({ slug: s.post.slug }));
+  return blogTopics.map((s) => ({ slug: s.post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -33,9 +33,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const found = getPost(slug);
   if (!found) notFound();
-  const { service, post } = found;
-  const plate = SERVICE_PLATE[service.slug];
-  const others = servicesWithPosts.filter((s) => s.post.slug !== post.slug);
+  const { topic, post } = found;
+  const plate = SERVICE_PLATE[topic.slug];
+  const others = blogTopics.filter((s) => s.post.slug !== post.slug);
 
   const path = `/blog/${post.slug}`;
   const article = articleJsonLd({
@@ -45,7 +45,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     path,
     published: post.published,
     updated: post.updated,
-    about: post.about ?? service.name,
+    about: post.about ?? topic.name,
   });
   const crumbs = breadcrumbJsonLd([
     { name: "Blog", path: "/blog" },
@@ -61,7 +61,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <ArrowLeft size={14} aria-hidden="true" /> All writing
           </Link>
           <p className="mt-10 text-sm text-[var(--dim)]">
-            {service.name}, {post.readingTime}
+            {topic.name}, {post.readingTime}
           </p>
           <h1 className="ak-display h-xl mt-3">{post.title}</h1>
           <p className="ak-lede mt-6">{post.excerpt}</p>
@@ -96,10 +96,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           <aside className="mt-16 border border-[var(--rule)] bg-[var(--bg-2)] p-8 sm:p-10">
             <p className="text-sm text-[var(--dim)]">Related service</p>
-            <Link href={`/services/${service.slug}`} className="ak-display mt-2 inline-flex items-center gap-2 text-[1.9rem] leading-tight hover:text-[var(--accent-text)]">
-              {service.name} <ArrowUpRight size={18} aria-hidden="true" />
+            <Link href={topic.href} className="ak-display mt-2 inline-flex items-center gap-2 text-[1.9rem] leading-tight hover:text-[var(--accent-text)]">
+              {topic.linkTitle ?? topic.name} <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <p className="mt-3 leading-relaxed text-[var(--fg-2)]">{service.summary}</p>
+            <p className="mt-3 leading-relaxed text-[var(--fg-2)]">{topic.summary}</p>
             <div className="mt-7">
               <ContactButton />
             </div>

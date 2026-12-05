@@ -12,11 +12,11 @@ import { services } from "@/lib/services-content";
  * the tall engine the tall one, whatever order the services are listed in.
  */
 const LAYOUT: Record<string, { cell: string; art: string; tone: "paper" | "raised" | "night"; wideCopy?: boolean; detail: string }> = {
-  websites: {
+  "social-cross-posting": {
     cell: "lg:order-1 lg:col-span-4",
     art: "h-44 lg:absolute lg:inset-y-7 lg:right-7 lg:h-auto lg:w-[46%]",
     tone: "raised",
-    detail: "Mobile-first design and development",
+    detail: "Coordinated publishing across your social channels",
     wideCopy: true,
   },
   "ai-search": {
@@ -39,11 +39,10 @@ export function ServicesGrid() {
     <section id="services" className="band section">
       <div className="shell">
         <div className="max-w-3xl">
-          <h2 className="ak-display h-xl">Websites, dashboards and AEO &amp; GEO builds.</h2>
+          <h2 className="ak-display h-xl">Social posting, dashboards and AI search.</h2>
           <p className="ak-lede mt-6 max-w-[52ch]">
-            A website that brings in leads, the dashboards to keep track of them, and an AEO (answer engine
-            optimization) and GEO (generative engine optimization) build written to be found and cited by
-            answer engines like ChatGPT.
+            Share business updates across your social channels, track leads in one place, and build pages
+            that AI search tools can find and cite.
           </p>
         </div>
 

@@ -15,8 +15,9 @@ export function PlanCard({ plan }: { plan: Plan }) {
 
   return (
     <article
+      id={plan.slug}
       className={clsx(
-        "relative flex h-full flex-col border p-7 sm:p-8",
+        "relative flex h-full scroll-mt-28 flex-col border p-7 sm:p-8",
         plan.featured ? "border-[var(--fg)] bg-[var(--bg)]" : "border-[var(--rule)] bg-[var(--bg)]",
       )}
     >

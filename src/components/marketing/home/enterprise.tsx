@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { ContactButton } from "@/components/marketing/site/contact-context";
 
 export function Enterprise() {
   return (
@@ -13,7 +12,7 @@ export function Enterprise() {
             and internal tools around your stakeholders, workflows, and existing systems.
           </p>
           <div className="mt-8">
-            <ContactButton>Discuss an enterprise project</ContactButton>
+            <Link href="/enterprise-inquiry" className="ak-btn ak-btn-primary">Discuss an enterprise project</Link>
           </div>
         </div>
 
