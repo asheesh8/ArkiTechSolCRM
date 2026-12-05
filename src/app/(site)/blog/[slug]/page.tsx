@@ -49,7 +49,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     about: post.about ?? topic.name,
   });
   const crumbs = breadcrumbJsonLd([
-    { name: "Blog", path: "/blog" },
+    { name: "Resources", path: "/resources" },
     { name: post.title, path },
   ]);
 
@@ -58,8 +58,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={[article, crumbs]} />
       <article className="band pb-20 pt-[calc(var(--nav-h)+3.5rem)] sm:pt-[calc(var(--nav-h)+5rem)]">
         <div className="shell max-w-[46rem]">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-[var(--dim)] hover:text-[var(--fg)]">
-            <ArrowLeft size={14} aria-hidden="true" /> All writing
+          <Link href="/resources#articles" className="inline-flex items-center gap-2 text-sm text-[var(--dim)] hover:text-[var(--fg)]">
+            <ArrowLeft size={14} aria-hidden="true" /> All articles
           </Link>
           <p className="mt-10 text-sm text-[var(--dim)]">
             {topic.name}, {post.readingTime}

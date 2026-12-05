@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const page = find((await params).slug);
   if (!page) notFound();
-  return <GuidePage page={page} parent={{ name: "Blog", path: "/blog" }} about="Small business websites in Vermont" />;
+  return <GuidePage page={page} parent={{ name: "Resources", path: "/resources" }} about="Small business websites in Vermont" />;
 }

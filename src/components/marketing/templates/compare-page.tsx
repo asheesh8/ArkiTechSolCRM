@@ -16,7 +16,7 @@ const longDate = (iso: string) =>
 /** A guide with a "checked on" line for the facts it compares. */
 export function ComparePage({ page }: { page: ComparePageData }) {
   return (
-    <GuidePage page={page} parent={{ name: "Blog", path: "/blog" }} about={page.h1}>
+    <GuidePage page={page} parent={{ name: "Resources", path: "/resources" }} about={page.h1}>
       {page.checkedOn ? (
         <p className="text-sm text-[var(--dim)]">
           Prices and plan details for other providers checked on {longDate(page.checkedOn)}, from each provider&rsquo;s own published pages.

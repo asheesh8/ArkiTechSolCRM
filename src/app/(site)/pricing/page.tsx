@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/marketing/site/page-header";
 import { PlanCard } from "@/components/marketing/pricing/plan-card";
 import { Closing } from "@/components/marketing/site/closing";
+import { Enterprise } from "@/components/marketing/home/enterprise";
 import { ContactButton } from "@/components/marketing/site/contact-context";
 import { GROUPS, loadPlans } from "@/lib/marketing/plans";
 import { plansIn } from "@/lib/marketing/plan-display";
@@ -50,7 +51,7 @@ export default async function PricingPage() {
         <ContactButton />
       </PageHeader>
 
-      <section className="band pb-20 sm:pb-24">
+      <section className="band">
         <div className="shell">
           <h2 className="sr-only">{planGroup.label}</h2>
           <div className="grid gap-4 md:grid-cols-3">
@@ -61,12 +62,14 @@ export default async function PricingPage() {
         </div>
       </section>
 
+      <Enterprise compact />
+
       <section className="band-2 section">
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
           <div>
             <p className="ak-display h-lg">Questions about price</p>
             <p className="mt-6 max-w-[40ch] text-[var(--fg-2)]">
-              More answers on the <Link href="/faq" className="text-link text-[var(--fg)]">FAQ</Link>, and the details of each plan on the{" "}
+              More answers in the <Link href="/resources#faq" className="text-link text-[var(--fg)]">FAQ</Link>, and the details of each plan on the{" "}
               <Link href="/services" className="text-link text-[var(--fg)]">services</Link> pages.
             </p>
           </div>

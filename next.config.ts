@@ -23,8 +23,10 @@ const nextConfig: NextConfig = {
       { source: "/services/crm-portals", destination: "/pricing#reviewready", permanent: true },
       { source: "/services/automations", destination: "/services", permanent: true },
       { source: "/services/ai-receptionist", destination: "/services", permanent: true },
-      { source: "/blog/the-day-three-problem", destination: "/blog", permanent: true },
-      { source: "/blog/what-a-missed-call-costs", destination: "/blog", permanent: true },
+      { source: "/faq", destination: "/resources", permanent: true },
+      { source: "/blog", destination: "/resources#articles", permanent: true },
+      { source: "/blog/the-day-three-problem", destination: "/resources#articles", permanent: true },
+      { source: "/blog/what-a-missed-call-costs", destination: "/resources#articles", permanent: true },
       { source: "/ArkiTech-Solutions-Pricing-Guide.pdf", destination: "/pricing", permanent: true },
       // Pages folded into others or deleted outright.
       { source: "/contact", destination: "/about", permanent: true },

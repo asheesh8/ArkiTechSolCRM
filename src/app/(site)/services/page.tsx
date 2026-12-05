@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/marketing/site/page-header";
 import { Plate } from "@/components/marketing/art/plate";
 import { Reveal } from "@/components/marketing/site/reveal";
 import { Closing } from "@/components/marketing/site/closing";
+import { Enterprise } from "@/components/marketing/home/enterprise";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
 import { services } from "@/lib/services-content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
@@ -54,6 +55,7 @@ export default function ServicesIndex() {
         </div>
       </section>
 
+      <Enterprise />
       <Closing />
     </>
   );

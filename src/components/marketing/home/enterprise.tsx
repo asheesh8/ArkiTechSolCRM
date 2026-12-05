@@ -1,9 +1,31 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 
-export function Enterprise() {
+export function Enterprise({ compact = false }: { compact?: boolean }) {
+  const inquiryLink = (
+    <Link href="/enterprise-inquiry" className="ak-btn ak-btn-primary">Discuss an enterprise project</Link>
+  );
+
+  if (compact) {
+    return (
+      <section id="enterprise" aria-labelledby="enterprise-title" className="band section-tight scroll-mt-20">
+        <div className="shell">
+          <div className="grid items-center gap-6 border-y border-[var(--rule)] py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
+            <div>
+              <h2 id="enterprise-title" className="ak-display h-md">Enterprise websites and digital systems</h2>
+              <p className="mt-3 max-w-[58ch] text-[var(--fg-2)]">
+                We scope websites, portals, and internal tools around your teams, requirements, and existing systems.
+              </p>
+            </div>
+            <div>{inquiryLink}</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section id="enterprise" aria-labelledby="enterprise-title" className="band-2 section">
+    <section id="enterprise" aria-labelledby="enterprise-title" className="band-2 section scroll-mt-20">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-20">
         <div>
           <h2 id="enterprise-title" className="ak-display h-xl max-w-[17ch]">Enterprise websites and digital systems.</h2>
@@ -11,9 +33,7 @@ export function Enterprise() {
             For institutions, nonprofits, and organizations coordinating across teams. We scope websites, portals,
             and internal tools around your stakeholders, workflows, and existing systems.
           </p>
-          <div className="mt-8">
-            <Link href="/enterprise-inquiry" className="ak-btn ak-btn-primary">Discuss an enterprise project</Link>
-          </div>
+          <div className="mt-8">{inquiryLink}</div>
         </div>
 
         <div>

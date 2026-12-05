@@ -112,8 +112,7 @@ export const PAGE_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/blog", label: "Blog" },
+  { href: "/resources", label: "Resources" },
 ] as const;
 
 /** Guides and local pages, linked from the footer. */
