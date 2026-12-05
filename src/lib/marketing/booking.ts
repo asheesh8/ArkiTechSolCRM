@@ -27,11 +27,13 @@ export const BOOKING_TIMELINES = [
 ] as const;
 
 export const BOOKING_BUDGETS = [
-  { value: "Under $1,000", hint: null },
-  { value: "$1,000 to $3,000", hint: null },
-  { value: "$3,000 or more", hint: null },
-  { value: "A monthly plan", hint: "Starting at $300 a month" },
-  { value: "Not sure yet", hint: "Help us figure it out" },
+  { value: "Under $300", hint: null },
+  { value: "$300–$999", hint: "(Monthly plans start here)" },
+  { value: "$1,000–$2,999", hint: null },
+  { value: "$3,000–$9,999", hint: null },
+  { value: "$10,000–$19,999", hint: null },
+  { value: "$20,000 or more", hint: "(Enterprise)" },
+  { value: "Not sure yet", hint: null },
 ] as const;
 
 // The API records the exact SMS language shown at the time of opt-in.

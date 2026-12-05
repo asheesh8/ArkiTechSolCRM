@@ -8,6 +8,7 @@ import { useContact } from "@/components/marketing/site/contact-context";
 import { trackGoogleEvent } from "@/lib/google-tag";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import {
+  BOOKING_BUDGETS,
   BOOKING_SERVICES,
   BOOKING_TIMELINES,
   BOOKING_URL,
@@ -16,15 +17,16 @@ import {
 } from "@/lib/marketing/booking";
 import { CTA_LABEL, SITE } from "@/lib/marketing/site";
 
-type Step = "service" | "timeline" | "details" | "calendar" | "sent";
+type Step = "service" | "timeline" | "budget" | "details" | "calendar" | "sent";
 type Status = "idle" | "sending" | "error";
 
-const QUESTIONS: Step[] = ["service", "timeline", "details"];
+const QUESTIONS: Step[] = ["service", "timeline", "budget", "details"];
 const NOT_SURE = "Not sure yet";
 
 const EMPTY = {
   services: [] as string[],
   timeline: "",
+  budget: "",
   name: "",
   email: "",
   phone: "",
@@ -98,6 +100,7 @@ export function ContactDialog() {
         body: JSON.stringify({
           services: form.services,
           timeline: form.timeline,
+          budget: form.budget,
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
@@ -116,6 +119,7 @@ export function ContactDialog() {
         lead_source: "site-contact-form",
         service: form.services.join(", "),
         timeline: form.timeline,
+        budget: form.budget,
       });
       trackMetaEvent("Lead", { content_name: form.services.join(", ") });
       setStatus("idle");
@@ -251,13 +255,29 @@ export function ContactDialog() {
                           />
                         ))}
                       </div>
-                      <Nav back={() => setStep("service")} next={() => setStep("details")} nextDisabled={!form.timeline} />
+                      <Nav back={() => setStep("service")} next={() => setStep("budget")} nextDisabled={!form.timeline} />
+                    </>
+                  ) : step === "budget" ? (
+                    <>
+                      <Question heading={heading} title="What budget are you working with?" hint="Choose a rough range for your project or monthly plan." />
+                      <div role="group" aria-label="Budget" className="mt-5 grid gap-2">
+                        {BOOKING_BUDGETS.map(({ value, hint }) => (
+                          <Option
+                            key={value}
+                            label={value}
+                            hint={hint}
+                            selected={form.budget === value}
+                            onClick={() => set("budget", value)}
+                          />
+                        ))}
+                      </div>
+                      <Nav back={() => setStep("timeline")} next={() => setStep("details")} nextDisabled={!form.budget} />
                     </>
                   ) : (
                     <form onSubmit={submit}>
                       <Question heading={heading} title="Who should we talk to?" />
                       <p className="meta mt-2">
-                        {form.services.join(", ")} · {form.timeline}
+                        {form.services.join(", ")} · {form.timeline} · {form.budget}
                       </p>
                       <div className="mt-5 grid gap-5">
                         <div>
@@ -352,7 +372,7 @@ export function ContactDialog() {
                         </p>
                       ) : null}
                       <Nav
-                        back={() => setStep("timeline")}
+                        back={() => setStep("budget")}
                         submit
                         nextDisabled={status === "sending"}
                         nextLabel={status === "sending" ? "Sending" : BOOKING_URL ? "Pick a time" : "Send it over"}

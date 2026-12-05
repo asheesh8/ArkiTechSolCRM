@@ -22,6 +22,7 @@ const contactFields = {
 
 // Keep accepting selections from old forms left open across a deploy.
 const previousServices = ["Growth Partnership", "Custom Websites", "Dashboards & CRM", "AEO & GEO Website Build", "Social Media Cross-Posting"];
+const previousBudgets = ["Under $1,000", "$1,000 to $3,000", "$3,000 or more", "A monthly plan"];
 
 const bookingSchema = z.object({
   ...contactFields,
@@ -31,7 +32,7 @@ const bookingSchema = z.object({
   services: z.array(oneOf([...BOOKING_SERVICES, ...previousServices])).min(1).max(5),
   currentSite: oneOf(BOOKING_CURRENT_SITE.map((c) => c.value)).optional(),
   timeline: oneOf(BOOKING_TIMELINES.map((t) => t.value)),
-  budget: oneOf(BOOKING_BUDGETS.map((b) => b.value)).optional(),
+  budget: oneOf([...BOOKING_BUDGETS.map((b) => b.value), ...previousBudgets]).optional(),
   message: z.string().trim().max(4_000).optional(),
   // An older tab may submit the bundled contact checkbox. Only the standalone
   // SMS checkbox qualifies as an SMS opt-in.
