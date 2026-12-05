@@ -140,9 +140,8 @@ export function Hero() {
         </p>
 
         <p className="ak-lede mx-auto mt-7 max-w-[40ch]" style={{ color: "rgba(237,233,224,0.86)" }}>
-          An Essex Junction studio building fast websites for Burlington and Chittenden County businesses,
-          running Google Business Profiles and reviews, and building AEO (answer engine optimization) and GEO
-          (generative engine optimization) pages. We also work remotely with businesses anywhere in the US.
+          Fast websites, Google Business Profile management, and AI search optimization.
+          Based in Essex Junction, Vermont. Working nationwide.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
