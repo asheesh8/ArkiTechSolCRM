@@ -30,14 +30,29 @@ const binary = path.join(
   process.platform === "win32" ? "prisma.cmd" : "prisma",
 );
 const usingLocal = existsSync(binary);
+const prisma = usingLocal ? binary : "prisma";
 
 console.log(`[migrate] Applying pending migrations (${usingLocal ? "local prisma" : "prisma from PATH"})…`);
-const result = spawnSync(usingLocal ? binary : "prisma", ["migrate", "deploy"], {
-  stdio: "inherit",
+const result = spawnSync(prisma, ["migrate", "deploy"], {
+  encoding: "utf8",
   shell: !usingLocal,
 });
+if (result.stdout) process.stdout.write(result.stdout);
+if (result.stderr) process.stderr.write(result.stderr);
+if (result.error) console.error(result.error.message);
 
 if (result.status !== 0) {
+  if (/Timed out trying to acquire a postgres advisory lock/i.test(result.stderr ?? "")) {
+    console.log("[migrate] Advisory lock timed out. Checking whether all migrations are already applied.");
+    const status = spawnSync(prisma, ["migrate", "status"], {
+      stdio: "inherit",
+      shell: !usingLocal,
+    });
+    if (status.status === 0) {
+      console.log("[migrate] All migrations are applied.");
+      process.exit(0);
+    }
+  }
   console.error("[migrate] Migration failed — stopping the build rather than shipping against a stale schema.");
   process.exit(result.status ?? 1);
 }
