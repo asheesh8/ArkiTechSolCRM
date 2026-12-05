@@ -24,7 +24,7 @@ export function FaqItem({ question, children, defaultOpen = false }: { question:
           />
         </button>
       </h3>
-      <div id={id} className="grid transition-[grid-template-rows] duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+      <div id={id} inert={!open} className="grid transition-[grid-template-rows] duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
         <div className="overflow-hidden">
           <div className="max-w-[62ch] pb-7 leading-relaxed text-[var(--fg-2)]">{children}</div>
         </div>

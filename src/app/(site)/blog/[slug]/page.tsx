@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Plate } from "@/components/marketing/art/plate";
 import { ContactButton } from "@/components/marketing/site/contact-context";
+import { Rich } from "@/components/marketing/templates/blocks";
 import { Closing } from "@/components/marketing/site/closing";
 import { PLATES, SERVICE_PLATE } from "@/lib/marketing/art";
 import { getPost, blogTopics } from "@/lib/services-content";
@@ -90,7 +91,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="shell mt-14 max-w-[46rem]">
           <div className="prose-ark first-letter:float-left first-letter:mr-2 first-letter:font-[family-name:var(--ak-display)] first-letter:text-[4.2rem] first-letter:leading-[0.85]">
             {post.body.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
+              <p key={p.slice(0, 40)}><Rich text={p} /></p>
             ))}
           </div>
 

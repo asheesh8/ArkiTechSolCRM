@@ -39,8 +39,6 @@ export type Service = {
   faqs?: Faq[];
   /** Guides and pages this service leads on to. */
   related?: Link[];
-  /** The blog post that goes with this service, if there is one. */
-  post?: DemoPost;
 };
 
 type BlogTopic = Pick<Service, "slug" | "name" | "summary"> & { post: DemoPost; href: string; linkTitle?: string };
@@ -55,17 +53,17 @@ const webDesignArticle: BlogTopic = {
     slug: "speed-is-a-sales-number",
     title: "Speed is a sales number, not a tech number",
     excerpt:
-      "A second of load time is not an engineering statistic. It's the gap between a customer calling you and calling the next result.",
+      "When a page takes too long to load, a potential customer may leave before they can call or ask for a quote.",
     description:
-      "Why page speed is a sales number for a local business: a slow site on a phone loses the caller to the next search result before they read a word.",
+      "Learn how slow pages can get in a customer’s way, what Google PageSpeed Insights measures, and how to test your website’s mobile contact flow.",
     published: "2026-08-19",
     updated: "2026-12-05",
-    readingTime: "4 min read",
+    readingTime: "2 min read",
     body: [
       "Most small business owners get handed a performance score and told it matters, without anyone explaining why. So it goes in the same mental folder as the tyre pressure light: probably important, definitely someone else's job.",
-      "Here is the version that matters. Someone searches for what you do. They tap the first result. If it hangs, they do not wait and think about your craftsmanship. They hit back and tap the next one. That is the entire mechanism, and it happens before a single word of your copy gets read.",
-      "This is why we refuse page builders. A builder ships the code for every feature it might ever need, on every page, whether you use it or not. You end up paying for a toolbox on every single visit. Hand-written pages ship what the page uses and nothing else.",
-      "The practical effect on a phone, on rural signal, is the difference between a site that appears and a site that loads. In our experience that gap is where most local leads quietly go missing. Not to a better competitor, just to a faster one.",
+      "Here is the version that matters. Someone searches for what you do and taps your site. If the page hangs or the call button takes too long to respond, they may go back to the results. Check how long it takes for a visitor to read the page, tap the number, or submit the form.",
+      "Large images, unused scripts, and third-party widgets can slow down a page on any platform. We build our websites with custom code so we can control what loads, then test for problems on mobile.",
+      "Google PageSpeed Insights uses a simulated Lighthouse test for its Performance score and can also show data from real Chrome visits when there’s enough traffic. Run the mobile test and try the contact flow on an actual phone too. [How PageSpeed Insights measures performance](https://developers.google.com/speed/docs/insights/v5/about)",
       "The same logic runs the other way once they land. A fast site that captures the enquiry properly gives you a better chance to turn a visit into a booked job. If you use a CRM, you can keep those enquiries in one place and follow up.",
     ],
   },
@@ -85,12 +83,12 @@ const crmArticle: BlogTopic = {
       "When the customer list lives in one notebook in one van, leads get lost. Why local small businesses outgrow paper, and what a simple CRM changes.",
     published: "2026-08-19",
     updated: "2026-12-05",
-    readingTime: "4 min read",
+    readingTime: "2 min read",
     body: [
       "Most local businesses run a perfectly good system. It is just distributed across a notebook in the van, a phone's call history, and one person's recall. It works right up until two people need the same answer at once.",
       "The failure is never dramatic. Somebody quotes a job that was already quoted. A customer gets chased for an invoice they settled last week. A callback promised on a Tuesday evening never lands anywhere it can be seen.",
       "Putting everything on one record does not make anyone work harder. It makes the second person able to answer without ringing the first.",
-      "Putting leads and clients in one CRM gives the next person the context they need to follow up.",
+      "Putting leads and clients in one CRM gives the next person the context they need to follow up. Start with a few fields your team will use: the customer’s name, who owns the next step, and when it’s due. If you want access to your own CRM in the ArkiTech Portal, ask us to set it up.",
       "The test is simple: if the person who normally handles a customer is off for a week, can anyone else pick it up cold? If not, the system is a memory, not a process.",
     ],
   },
@@ -210,36 +208,37 @@ export const services: Service[] = [
       { href: "/aeo-geo/seo-vs-aeo-vs-geo", label: "SEO vs AEO vs GEO: what's the difference?" },
       { href: "/aeo-geo/how-to-get-recommended-by-chatgpt", label: "How to get recommended by ChatGPT" },
     ],
-    post: {
-      slug: "reviews-are-the-storefront",
-      title: "Reviews are the storefront now",
-      seoTitle: "Why Google Reviews Are Your Storefront Now | ArkiTech",
-      about: "Google reviews and Google Business Profile",
-      excerpt:
-        "Customers walk past your business in the search results. What they see there is your window display.",
-      description:
-        "Google reviews are the first thing a local customer sees. How review count and recency decide who gets the call, and how to ask every customer.",
-      published: "2026-08-19",
-      updated: "2026-10-21",
-      readingTime: "4 min read",
-      body: [
-        "A high street business knows what its window looks like. A local trade often has no idea what its equivalent is, because the window is a search result and nobody stands in front of it.",
-        "That result is your star rating, your review count, the recency of the last one, and whether anybody replied. A prospect reads all four in about two seconds and decides whether to keep scrolling.",
-        "Review count matters more than most owners expect, and recency matters more than count. Forty reviews with the newest from two years ago reads worse than twelve that are current. It suggests you were good once.",
-        "This is why asking has to be systematic rather than heroic. Not a push, not a campaign: a request that goes out after every completed job, forever, without anyone deciding to send it.",
-      ],
-    },
   },
 ];
 
-/** The services that have a blog post, which is what the blog lists. */
-export const blogTopics: BlogTopic[] = [
-  webDesignArticle,
-  crmArticle,
-  ...services
-    .filter((s): s is Service & { post: DemoPost } => s.post != null)
-    .map((s) => ({ ...s, href: `/services/${s.slug}` })),
-];
+const reviewsArticle: BlogTopic = {
+  slug: "google-reviews",
+  name: "Google Reviews",
+  summary: "ReviewReady and Growth Partnership include Google Business Profile management, review requests, and replies.",
+  href: "/pricing#reviewready",
+  linkTitle: "ReviewReady",
+  post: {
+    slug: "reviews-are-the-storefront",
+    title: "Reviews are the storefront now",
+    seoTitle: "Why Google Reviews Are Your Storefront Now | ArkiTech",
+    about: "Google reviews and Google Business Profile",
+    excerpt:
+      "Customers walk past your business in the search results. What they see there is your window display.",
+    description:
+      "How Google reviews help potential customers evaluate your business, and how to ask for honest feedback without incentives or review gating.",
+    published: "2026-08-19",
+    updated: "2026-12-05",
+    readingTime: "2 min read",
+    body: [
+      "A high street business knows what its window looks like. A local trade often has no idea what its equivalent is, because the window is a search result and nobody stands in front of it.",
+      "Your Google Business Profile can show a star rating and review count. Customers can also read recent reviews and see how you reply. Those details help people decide whether to call.",
+      "Recent reviews can give customers a better sense of what to expect today. Google says more reviews and positive ratings can help local ranking alongside other factors. [Google’s guide to local ranking](https://support.google.com/business/answer/7091?hl=en)",
+      "Make asking for honest feedback part of your normal follow-up after a job. Share your Google review link and use the same approach with customers regardless of the rating you expect. Google prohibits review incentives and selectively soliciting positive reviews. [Google’s policy on review manipulation](https://support.google.com/contributionpolicy/answer/16597280?hl=en)",
+    ],
+  },
+};
+
+export const blogTopics = [webDesignArticle, crmArticle, reviewsArticle];
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

@@ -48,7 +48,7 @@ export function pricingQuestions(): Faq[] {
     },
     {
       q: "What does the PageSpeed guarantee mean?",
-      a: `It means the site is fast for visitors on phones. We guarantee a ${SPEED_FLOOR}+ mobile Performance score on Google PageSpeed Insights, measured on the live site with Google's own tool, and keep working on it free until it gets there. It's about the experience your visitors have, not a promise about Google rankings.`,
+      a: `For ReviewReady and Growth Partnership websites, we guarantee a ${SPEED_FLOOR}+ mobile Performance score on Google PageSpeed Insights at launch. We test the live site and keep working at no extra charge until it meets that score. PageSpeed’s Performance score comes from a simulated test.`,
     },
   ];
 }
@@ -99,13 +99,13 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "What are AEO and GEO?",
-          a: "AEO (answer engine optimization) is shaping pages so tools like ChatGPT and Google AI Overviews can lift a clear answer from them. GEO (generative engine optimization) is being cited when those tools write an answer. Both rest on the same groundwork as SEO: useful, accurate pages that crawlers can read.",
+          a: "Answer engine optimization (AEO) focuses on answering questions clearly. Generative engine optimization (GEO) focuses on helping AI tools discover and reference your content. Both build on useful, accurate pages and sound SEO. Google uses the same basic search eligibility requirements for AI Overviews and AI Mode.",
           link: { href: "/aeo-geo/seo-vs-aeo-vs-geo", label: "SEO vs AEO vs GEO" },
         },
         {
           q: `What’s in the ${CUSTOM_AEO_BUILD}?`,
-          a: `Up to 200 unique, value-packed pages, each answering a real question your customers ask, written so answer engines like ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude can find and cite them. Contact us for a quote. After launch, you can choose a hosting plan or own the site outright.`,
-          link: { href: "/services/ai-search", label: "The AEO & GEO Website Build" },
+          a: `A custom build can include up to 200 pages based on real customer questions. We agree on the page count, launch schedule, and any post-launch work in your proposal. After the build, you can choose a hosting plan or own the site outright.`,
+          link: { href: "/services/ai-search", label: CUSTOM_AEO_BUILD },
         },
         {
           q: "Can you guarantee my business shows up in ChatGPT?",
@@ -119,15 +119,13 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "What does Google Business Profile management include?",
-          a: "Keeping your Google listing complete and current: name, phone, hours, services and photos, plus replies to your reviews and 30 review requests a month. It’s part of ReviewReady and Growth Partnership. Google says local ranking depends on relevance, distance and prominence, and that no one can pay for a better position.",
+          a: "Keeping your Google listing complete and current: name, phone, hours, services and photos, plus replies to your reviews and 30 review requests a month. It’s part of ReviewReady and Growth Partnership. Google describes its main local ranking factors as relevance, distance, and how well known a business is. Google says businesses can’t pay to improve their organic local ranking.",
           link: { href: "/local-seo/google-business-profile-management", label: "Google Business Profile management" },
-          todo: "list exactly what monthly profile management includes.",
         },
         {
           q: "How do the 30 review requests a month work?",
-          a: "With either monthly package, we send 30 review requests a month on your behalf, each with a direct link to your Google review form. We never offer anything in exchange for a review, and we don't pick only the customers we expect to be happy: both are against Google's rules.",
+          a: "Both monthly packages include 30 review requests per month. Each request links to your Google review form and asks for honest feedback. Google prohibits incentives for reviews and selectively asking for positive reviews.",
           link: { href: "/local-seo/google-reviews", label: "Getting Google reviews the right way" },
-          todo: "say how requests go out (text, email or both) and when.",
         },
         {
           q: "Why do you reply to reviews?",
@@ -141,14 +139,18 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "Do you use WordPress, Wix, or a page builder?",
-          a: "No. Everything is hand-written. A builder ships the code for every feature it might ever need on every page, whether you use it or not, and your visitors pay for that on every load. It's the main reason builder sites are slow on phones.",
+          a: "We build our custom websites with code and test how they perform on mobile. If you have an existing site or platform, we’ll discuss what needs to migrate or stay connected.",
           link: { href: "/pricing#reviewready", label: REVIEW_READY },
         },
         { ...pick(pricing, "What does the PageSpeed guarantee mean?"), link: { href: "/pricing#reviewready", label: REVIEW_READY } },
         {
           q: "How long does a build take?",
-          a: "Two to four weeks for a standard site, from the first call to launch. The variable is almost never us. It's how quickly we get your photos, your service list, and your feedback on the first draft. Larger builds, like the AEO & GEO build of up to 200 pages, take longer.",
-          todo: "say how long the AEO & GEO Website Build usually takes.",
+          a: "Timing depends on the number of pages, how much content is ready, integrations, and review rounds. We’ll discuss your target date and confirm a projected schedule once we’ve scoped the work.",
+        },
+        {
+          q: "What does social cross-posting include?",
+          a: "Growth Partnership includes formatting and publishing your business updates across the social channels we agree on. We’ll confirm the channels and schedule with you.",
+          link: { href: "/services/social-cross-posting", label: "How social cross-posting works" },
         },
         {
           q: "Can I access my CRM or website analytics?",
@@ -161,17 +163,22 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "Who actually does the work?",
-          a: "Ashish builds it. Terri handles the relationship. Nothing is outsourced and nothing is passed to a junior after you sign. The person on the call is the person writing the code or looking after your account, and you can reach both of us directly.",
+          a: "Ashish leads design and development. Terri handles client communication and coordination. You can reach the studio directly with questions about your project.",
           link: { href: "/about", label: "About us" },
         },
         {
           q: "Do you only work with Vermont businesses?",
-          a: "No. We're based in Essex Junction, next to Burlington, and most of our clients are in Chittenden County and across Vermont, which helps with local search because we know the towns. We also work remotely with businesses anywhere in the US. Calls, reviews and launches all happen online.",
+          a: "We’re based in Essex Junction, Vermont, and work remotely with clients across the US.",
           link: { href: "/service-areas", label: "Where we work" },
         },
         {
+          q: "How do I send an enterprise inquiry or RFP?",
+          a: "Use the enterprise inquiry form to share your organization, project goals, and any target date. You can include a link to a project brief or RFP. We’ll follow up by email.",
+          link: { href: "/enterprise-inquiry", label: "Enterprise inquiry form" },
+        },
+        {
           q: "What happens on the first call?",
-          a: "A 30-minute call, no obligation. We ask what's costing you time or customers, look at what you have now, and tell you which plan fits, or whether you need one at all. If we're not the right fit, we'll say so on that call rather than sell you something.",
+          a: "We’ll ask what you want to accomplish, review what you have today, and discuss the plans or custom work that could help. You can choose a time after submitting the general inquiry form.",
         },
       ],
     },

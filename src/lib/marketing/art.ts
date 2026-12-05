@@ -72,4 +72,5 @@ export const SERVICE_PLATE: Record<string, PlateKey> = {
   "social-cross-posting": "bell-telephone",
   "ai-search": "difference-engine",
   dashboards: "hollerith",
+  "google-reviews": "bell-circuits",
 };

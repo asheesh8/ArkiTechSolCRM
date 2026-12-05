@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { Check } from "@phosphor-icons/react/dist/ssr";
 import { PageHeader } from "@/components/marketing/site/page-header";
 import { ContactButton } from "@/components/marketing/site/contact-context";
 import { Plate } from "@/components/marketing/art/plate";
@@ -38,7 +38,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const offers = plans.filter((plan) => SERVICE_OFFERS[service.slug]?.includes(plan.slug));
   const pricingHref = offers[0] ? `/pricing#${planAnchor(offers[0].slug)}` : "/pricing";
   const others = services.filter((s) => s.slug !== service.slug);
-  const post = service.post;
 
   const path = `/services/${service.slug}`;
 
@@ -101,26 +100,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
             {service.faqs?.length ? <FaqBlock items={service.faqs} /> : null}
             {service.related?.length ? <Related links={service.related} title="Related guides" /> : null}
-          </div>
-        </section>
-      ) : null}
-
-      {post ? (
-        <section className="band-2 section-tight">
-          <div className="shell">
-            <Link
-              href={`/blog/${post.slug}`}
-              className="group grid gap-8 border border-[var(--rule)] bg-[var(--bg)] p-8 transition-colors hover:border-[var(--rule-strong)] sm:p-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
-            >
-              <div>
-                <p className="text-sm text-[var(--dim)]">From the blog, {post.readingTime}</p>
-                <h2 className="ak-display h-lg mt-3 max-w-[20ch]">{post.title}</h2>
-                <p className="mt-5 max-w-[58ch] text-[var(--fg-2)]">{post.excerpt}</p>
-              </div>
-              <span className="ak-arrow-link w-fit">
-                Read it <ArrowUpRight size={15} aria-hidden="true" />
-              </span>
-            </Link>
           </div>
         </section>
       ) : null}
