@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AREA_SERVED, PEOPLE, SITE, SAME_AS } from "@/lib/marketing/site";
-import { OFFER_TERMS } from "@/lib/marketing/offers";
+import { OFFER_TERMS, planAnchor } from "@/lib/marketing/offers";
 import type { PricingPlan } from "@/lib/pricing";
 
 export { SAME_AS };
@@ -114,12 +114,13 @@ export function offerJsonLd(plan: PricingPlan) {
     });
   }
   const price = plan.onceCents ?? plan.monthlyCents;
+  const url = `${SITE_URL}/pricing#${planAnchor(plan.slug)}`;
   return {
     "@type": "Offer",
-    "@id": `${SITE_URL}/pricing#${plan.slug}`,
+    "@id": url,
     name: plan.name,
     description: plan.blurb,
-    url: `${SITE_URL}/pricing`,
+    url,
     ...(price != null ? { price: price / 100, priceCurrency: "USD" } : {}),
     ...(specs.length ? { priceSpecification: specs.length === 1 ? specs[0] : specs } : {}),
     seller: { "@id": ORG_ID },

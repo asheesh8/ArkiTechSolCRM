@@ -1,4 +1,4 @@
-import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD, GROWTH_PARTNERSHIP, REVIEW_READY } from "@/lib/marketing/offers";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -32,16 +32,20 @@ export const PRICING_GROUPS = [
     key: "plans",
     label: "Plans",
     blurb:
-      "Compare the Growth Partnership, Social Media Cross-Posting, and the Custom AEO & GEO Website Build.",
+      "Compare ReviewReady, Growth Partnership, and the Custom AEO & GEO Website Build.",
   },
 ] as const;
+
+const CUSTOM_PRICING = "Custom pricing";
+const REVIEW_READY_BUNDLE = "Everything in ReviewReady";
+const GROWTH_BLURB = "Send us your business updates once. We’ll format and publish them across the social channels you choose.";
 
 export const DEFAULT_PLANS: PricingPlan[] = [
   // ------------------------------------------------------------------- Plans
   {
     slug: "growth-partnership",
     group: "plans",
-    name: "Growth Partnership",
+    name: REVIEW_READY,
     blurb:
       "We build your website, keep it fast, make your edits, and manage your Google Business Profile and reviews.",
     monthlyCents: 30000,
@@ -63,12 +67,13 @@ export const DEFAULT_PLANS: PricingPlan[] = [
   {
     slug: "social-cross-posting",
     group: "plans",
-    name: "Social Media Cross-Posting",
-    blurb: "Send us your business updates once, and we’ll format and publish them across your agreed social channels.",
+    name: GROWTH_PARTNERSHIP,
+    blurb: GROWTH_BLURB,
     monthlyCents: 45000,
     onceCents: null,
     priceNote: null,
     features: [
+      REVIEW_READY_BUNDLE,
       "Cross-posting to your agreed social channels",
       "Formatting updates for each channel",
       "A posting schedule agreed with your team",
@@ -85,7 +90,7 @@ export const DEFAULT_PLANS: PricingPlan[] = [
       "Up to 200 unique, value-packed pages built to be found and cited by answer engines like ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude.",
     monthlyCents: null,
     onceCents: null,
-    priceNote: "Quoted to your scope",
+    priceNote: CUSTOM_PRICING,
     features: [
       "Up to 200 unique, value-packed pages",
       "Built to be found and cited by AI answer engines",
@@ -111,6 +116,7 @@ export function reconcilePricingPlans(rows: PricingPlan[]): PricingPlan[] {
     if (plan.slug === "growth-partnership") {
       return {
         ...plan,
+        name: REVIEW_READY,
         blurb: plan.blurb.replace(/^A 12-month partnership:\s*we\b/i, "We"),
         priceNote: /^12[- ]month/i.test(plan.priceNote ?? "") ? null : plan.priceNote,
         features: [
@@ -119,13 +125,21 @@ export function reconcilePricingPlans(rows: PricingPlan[]): PricingPlan[] {
         ],
       };
     }
+    if (plan.slug === SOCIAL_PLAN.slug) {
+      return {
+        ...plan,
+        name: GROWTH_PARTNERSHIP,
+        blurb: GROWTH_BLURB,
+        features: [REVIEW_READY_BUNDLE, ...plan.features.filter((feature) => feature !== REVIEW_READY_BUNDLE)],
+      };
+    }
     if (plan.slug === "ai-search") {
       return {
         ...plan,
         name: CUSTOM_AEO_BUILD,
         onceCents: null,
         monthlyCents: null,
-        priceNote: "Quoted to your scope",
+        priceNote: CUSTOM_PRICING,
       };
     }
     return plan;

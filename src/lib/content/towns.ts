@@ -47,7 +47,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a Burlington business?",
         blocks: [
           {
-            p: "In a market this competitive, the [Growth Partnership](/pricing) is usually the fit: the website, your Google Business Profile, 30 review requests a month and replies to every review.",
+            p: "In a market this competitive, [ReviewReady](/pricing#reviewready) is usually the fit: the website, your Google Business Profile, 30 review requests a month and replies to every review.",
           },
         ],
       },
@@ -114,7 +114,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a South Burlington practice?",
         blocks: [
           {
-            p: "A practice that relies on Google to bring in new patients or clients usually fits the [Growth Partnership](/pricing): the website plus Google Business Profile management, review requests and replies.",
+            p: "A practice that relies on Google to bring in new patients or clients usually fits [ReviewReady](/pricing#reviewready): the website plus Google Business Profile management, review requests and replies.",
           },
         ],
       },
@@ -152,7 +152,7 @@ export const TOWNS: TownPageData[] = [
       {
         term: "Owner-run means no time",
         detail:
-          "Nobody here is logging into a website editor on a Tuesday night. On the Growth Partnership, edits are unlimited, so you send us the change and we make it.",
+          "Nobody here is logging into a website editor on a Tuesday night. On ReviewReady, edits are unlimited, so you send us the change and we make it.",
       },
       {
         term: "Menus and hours are the whole site",
@@ -173,7 +173,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits a Winooski business?",
         blocks: [
           {
-            p: "If you want the website, your Google listing and your reviews handled without thinking about them, the [Growth Partnership](/pricing) covers all three, with unlimited edits.",
+            p: "If you want the website, your Google listing and your reviews handled without thinking about them, [ReviewReady](/pricing#reviewready) covers all three, with unlimited edits.",
           },
         ],
       },
@@ -185,7 +185,7 @@ export const TOWNS: TownPageData[] = [
       },
       {
         q: "Can you update our menu and hours when they change?",
-        a: "Yes. On the Growth Partnership edits are unlimited, so menu changes, seasonal hours and new photos are just a message to us. We also keep your Google Business Profile hours in step with the site.",
+        a: "Yes. On ReviewReady edits are unlimited, so menu changes, seasonal hours and new photos are just a message to us. We also keep your Google Business Profile hours in step with the site.",
       },
     ],
     related: [
@@ -238,7 +238,7 @@ export const TOWNS: TownPageData[] = [
         h2: "Which plan suits an Essex business?",
         blocks: [
           {
-            p: "If most of your work comes from people finding you on Google, the [Growth Partnership](/pricing) covers the website, your Google Business Profile, review requests and review replies in one plan.",
+            p: "If most of your work comes from people finding you on Google, [ReviewReady](/pricing#reviewready) covers the website, your Google Business Profile, review requests and review replies in one plan.",
           },
         ],
       },

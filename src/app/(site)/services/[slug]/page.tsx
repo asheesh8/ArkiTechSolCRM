@@ -9,7 +9,7 @@ import { Closing } from "@/components/marketing/site/closing";
 import { SERVICE_PLATE } from "@/lib/marketing/art";
 import { loadPlans } from "@/lib/marketing/plans";
 import { getService, services } from "@/lib/services-content";
-import { SERVICE_OFFERS } from "@/lib/marketing/offers";
+import { SERVICE_OFFERS, planAnchor } from "@/lib/marketing/offers";
 import { JsonLd } from "@/components/marketing/seo/json-ld";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/marketing/seo";
 import { FaqBlock, plainText, Related, Sections } from "@/components/marketing/templates/blocks";
@@ -36,8 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const plans = await loadPlans();
   const offers = plans.filter((plan) => SERVICE_OFFERS[service.slug]?.includes(plan.slug));
-  const pricingAnchor = offers[0]?.slug;
-  const pricingHref = pricingAnchor ? `/pricing#${pricingAnchor}` : "/pricing";
+  const pricingHref = offers[0] ? `/pricing#${planAnchor(offers[0].slug)}` : "/pricing";
   const others = services.filter((s) => s.slug !== service.slug);
   const post = service.post;
 
@@ -69,7 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       >
         <ContactButton>{service.slug === "ai-search" ? "Contact us" : undefined}</ContactButton>
         <Link href={pricingHref} className="ak-btn ak-btn-ghost">
-          {service.slug === "ai-search" ? "Compare plans" : "See pricing"}
+          {service.slug === "ai-search" ? "Compare plans" : "See Growth Partnership"}
         </Link>
       </PageHeader>
 

@@ -6,7 +6,7 @@ import { useContact } from "@/components/marketing/site/contact-context";
 import { PlanPrice } from "@/components/marketing/pricing/plan-price";
 import { tidy, type Plan } from "@/lib/marketing/plan-display";
 import { CTA_LABEL } from "@/lib/marketing/site";
-import { OFFER_TERMS } from "@/lib/marketing/offers";
+import { OFFER_TERMS, planAnchor } from "@/lib/marketing/offers";
 
 export function PlanCard({ plan }: { plan: Plan }) {
   const { open } = useContact();
@@ -16,12 +16,15 @@ export function PlanCard({ plan }: { plan: Plan }) {
 
   return (
     <article
-      id={plan.slug}
+      id={planAnchor(plan.slug)}
       className={clsx(
         "relative flex h-full scroll-mt-28 flex-col border p-7 sm:p-8",
         plan.featured ? "border-[var(--fg)] bg-[var(--bg)]" : "border-[var(--rule)] bg-[var(--bg)]",
       )}
     >
+      {plan.slug === "social-cross-posting" ? (
+        <span id="social-cross-posting" className="absolute top-0 scroll-mt-28" aria-hidden="true" />
+      ) : null}
       {plan.featured ? (
         <span className="absolute -top-3 left-7 bg-[var(--lamp)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] sm:left-8">
           Most picked

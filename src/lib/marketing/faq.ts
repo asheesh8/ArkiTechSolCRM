@@ -1,4 +1,4 @@
-import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD } from "@/lib/marketing/offers";
+import { CLIENT_PORTAL_ACCESS, CUSTOM_AEO_BUILD, GROWTH_PARTNERSHIP, REVIEW_READY } from "@/lib/marketing/offers";
 import { money, type Plan } from "@/lib/marketing/plan-display";
 import { SPEED_FLOOR } from "@/lib/pagespeed-audit";
 
@@ -15,11 +15,11 @@ const find = (plans: Plan[], slug: string) => plans.find((p) => p.slug === slug 
 
 /** Live prices, read from the pricing table, as the words the answers use. */
 function priceWords(plans: Plan[]) {
-  const partner = find(plans, "growth-partnership");
-  const social = find(plans, "social-cross-posting");
+  const reviewReady = find(plans, "growth-partnership");
+  const growth = find(plans, "social-cross-posting");
   return {
-    partner: partner?.monthlyCents != null ? `${money(partner.monthlyCents)}/month` : "the Growth Partnership price",
-    social: social?.monthlyCents != null ? `${money(social.monthlyCents)}/month` : "the current cross-posting rate",
+    reviewReady: reviewReady?.monthlyCents != null ? `${money(reviewReady.monthlyCents)}/month` : null,
+    growth: growth?.monthlyCents != null ? `${money(growth.monthlyCents)}/month` : null,
   };
 }
 
@@ -28,7 +28,7 @@ export function pricingQuestions(): Faq[] {
   return [
     {
       q: "Which plan is right for my business?",
-      a: "Choose the Growth Partnership for a website, Google Business Profile management, and review support. Choose Social Media Cross-Posting to publish business updates across your social channels, or the AEO & GEO Website Build for pages written to answer customer questions in AI search.",
+      a: "ReviewReady covers your website, Google Business Profile, and reviews. Growth Partnership includes everything in ReviewReady and adds social cross-posting. Choose a custom AEO & GEO build for a website designed around questions your customers ask in search.",
     },
     {
       q: "Can I cancel?",
@@ -36,12 +36,11 @@ export function pricingQuestions(): Faq[] {
     },
     {
       q: "Do I own my website?",
-      a: "After an AEO & GEO Website Build, you can choose a hosting plan or take ownership of the site outright. For Growth Partnership projects, ownership is covered in the written agreement.",
+      a: "After an AEO & GEO Website Build, you can choose a hosting plan or take ownership of the site outright. For monthly packages, ownership is covered in the written agreement.",
     },
     {
       q: "Do I have to host with you?",
-      a: "After an AEO & GEO Website Build, you can choose a hosting plan with us or take the site and host it elsewhere. Growth Partnership hosting details are covered in the written agreement.",
-      todo: "confirm hosting is included in the Growth Partnership, and say so here.",
+      a: "After an AEO & GEO Website Build, you can choose a hosting plan with us or take the site and host it elsewhere. Monthly package hosting details are covered in the written agreement.",
     },
     {
       q: "Are there setup fees or hidden costs?",
@@ -76,7 +75,11 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "What does it cost?",
-          a: `Growth Partnership is ${w.partner}, Social Media Cross-Posting is ${w.social}, and we quote the ${CUSTOM_AEO_BUILD} based on your project.`,
+          a: [
+            w.reviewReady ? `${REVIEW_READY} is ${w.reviewReady}.` : null,
+            w.growth ? `${GROWTH_PARTNERSHIP} is ${w.growth} and adds social cross-posting.` : null,
+            `Contact us for ${CUSTOM_AEO_BUILD} pricing.`,
+          ].filter(Boolean).join(" "),
           link: { href: "/pricing", label: "See every plan" },
         },
         { ...pick(pricing, "Which plan is right for my business?"), link: { href: "/pricing", label: "Compare the plans" } },
@@ -88,7 +91,7 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         { ...pick(pricing, "Can I cancel?"), link: { href: "/pricing", label: "Plan terms" } },
         { ...pick(pricing, "Do I own my website?"), link: { href: "/pricing", label: "Plan terms" } },
-        { ...pick(pricing, "Do I have to host with you?"), link: { href: "/pricing#growth-partnership", label: "Growth Partnership" } },
+        { ...pick(pricing, "Do I have to host with you?"), link: { href: "/pricing#reviewready", label: REVIEW_READY } },
       ],
     },
     {
@@ -116,19 +119,19 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
       items: [
         {
           q: "What does Google Business Profile management include?",
-          a: "Keeping your Google listing complete and current: name, phone, hours, services and photos, plus replies to your reviews and 30 review requests a month. It's part of the Growth Partnership. Google says local ranking depends on relevance, distance and prominence, and that no one can pay for a better position.",
+          a: "Keeping your Google listing complete and current: name, phone, hours, services and photos, plus replies to your reviews and 30 review requests a month. It’s part of ReviewReady and Growth Partnership. Google says local ranking depends on relevance, distance and prominence, and that no one can pay for a better position.",
           link: { href: "/local-seo/google-business-profile-management", label: "Google Business Profile management" },
           todo: "list exactly what monthly profile management includes.",
         },
         {
           q: "How do the 30 review requests a month work?",
-          a: "On the Growth Partnership we send 30 review requests a month on your behalf, each with a direct link to your Google review form. We never offer anything in exchange for a review, and we don't pick only the customers we expect to be happy: both are against Google's rules.",
+          a: "With either monthly package, we send 30 review requests a month on your behalf, each with a direct link to your Google review form. We never offer anything in exchange for a review, and we don't pick only the customers we expect to be happy: both are against Google's rules.",
           link: { href: "/local-seo/google-reviews", label: "Getting Google reviews the right way" },
           todo: "say how requests go out (text, email or both) and when.",
         },
         {
           q: "Why do you reply to reviews?",
-          a: "Because the next customer reads them. A thank-you on a good review shows you notice, and a calm reply to a bad one shows how you handle problems. Replies are about trust with the people reading, not a trick for rankings. They're included in the Growth Partnership.",
+          a: "Because the next customer reads them. A thank-you on a good review shows you notice, and a calm reply to a bad one shows how you handle problems. Replies are about trust with the people reading, not a trick for rankings. Both monthly packages include review replies.",
           link: { href: "/local-seo/google-reviews", label: "More on replying to reviews" },
         },
       ],
@@ -139,9 +142,9 @@ export function faqGroups(plans: Plan[]): FaqGroup[] {
         {
           q: "Do you use WordPress, Wix, or a page builder?",
           a: "No. Everything is hand-written. A builder ships the code for every feature it might ever need on every page, whether you use it or not, and your visitors pay for that on every load. It's the main reason builder sites are slow on phones.",
-          link: { href: "/pricing#growth-partnership", label: "Growth Partnership" },
+          link: { href: "/pricing#reviewready", label: REVIEW_READY },
         },
-        { ...pick(pricing, "What does the PageSpeed guarantee mean?"), link: { href: "/pricing#growth-partnership", label: "Growth Partnership" } },
+        { ...pick(pricing, "What does the PageSpeed guarantee mean?"), link: { href: "/pricing#reviewready", label: REVIEW_READY } },
         {
           q: "How long does a build take?",
           a: "Two to four weeks for a standard site, from the first call to launch. The variable is almost never us. It's how quickly we get your photos, your service list, and your feedback on the first draft. Larger builds, like the AEO & GEO build of up to 200 pages, take longer.",

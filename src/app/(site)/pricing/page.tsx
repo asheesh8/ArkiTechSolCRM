@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/marketing/seo/json-ld";
 export const metadata = pageMetadata({
   title: "Website, Google Business Profile & AEO Pricing | ArkiTech",
   description:
-    "Compare ArkiTech’s Growth Partnership, Social Media Cross-Posting, and Custom AEO & GEO Website Build. See monthly rates and request a quote for a custom build.",
+    "Compare ArkiTech’s ReviewReady, Growth Partnership, and Custom AEO & GEO Website Build. See monthly rates and request a quote for a custom build.",
   path: "/pricing",
 });
 
@@ -45,7 +45,7 @@ export default async function PricingPage() {
       <PageHeader
         kicker="Website, Google Business Profile & AEO pricing"
         title="What it costs."
-        lede="See monthly rates for local marketing and social media cross-posting, or contact us for a custom AI search website quote."
+        lede="Get a website and review management with ReviewReady, or add social cross-posting with Growth Partnership. Contact us for a custom AI search website quote."
       >
         <ContactButton />
       </PageHeader>

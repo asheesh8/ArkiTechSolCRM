@@ -12,11 +12,11 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
     path: "/local-seo/google-business-profile-management",
     title: "Google Business Profile Management in Vermont | ArkiTech",
     description:
-      "What Google Business Profile management covers, what Google says decides local ranking, and how ArkiTech's $300/month Growth Partnership handles it for you.",
+      "What Google Business Profile management covers, what Google says decides local ranking, and how ArkiTech's $300/month ReviewReady handles it for you.",
     kicker: "Local SEO guide",
     h1: "Google Business Profile management for Vermont businesses",
     quickAnswer:
-      "Google Business Profile management means keeping your Google listing complete, accurate and active: hours, services, photos, updates, and replies to reviews. Google says local ranking comes down to relevance, distance and prominence, and that you can't pay for it. ArkiTech manages the profile as part of the $300/month Growth Partnership.",
+      "Google Business Profile management means keeping your Google listing complete, accurate and active: hours, services, photos, updates, and replies to reviews. Google says local ranking comes down to relevance, distance and prominence, and that you can't pay for it. ArkiTech manages the profile as part of the $300/month ReviewReady.",
     sections: [
       {
         h2: "What is a Google Business Profile?",
@@ -52,10 +52,10 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
         ],
       },
       {
-        h2: "What does ArkiTech's Growth Partnership include?",
+        h2: "What does ArkiTech's ReviewReady plan include?",
         blocks: [
           {
-            p: "The [Growth Partnership](/pricing#growth-partnership) includes a custom website, Google Business Profile management, replies to your Google reviews, 30 review requests a month, unlimited edits, and a PageSpeed 90+ mobile guarantee so the site is fast for visitors on phones.",
+            p: "[ReviewReady](/pricing#reviewready) includes a custom website, Google Business Profile management, replies to your Google reviews, 30 review requests a month, unlimited edits, and a PageSpeed 90+ mobile guarantee so the site is fast for visitors on phones.",
           },
           { todo: "list exactly what profile management includes each month (posts, photo updates, Q&A, hours checks) so this section can say it." },
         ],
@@ -64,7 +64,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
         h2: "Can I manage my Google Business Profile myself?",
         blocks: [
           {
-            p: "Yes. The profile is free, and Google's own help pages walk you through every setting. What most owners lack is the time to keep it current and to reply to every review. That's the part the Growth Partnership takes off your plate.",
+            p: "Yes. The profile is free, and Google's own help pages walk you through every setting. What most owners lack is the time to keep it current and to reply to every review. That's the part ReviewReady takes off your plate.",
           },
         ],
       },
@@ -73,7 +73,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
     faqs: [
       {
         q: "Does a Google Business Profile cost money?",
-        a: "No. A Google Business Profile is free from Google. What costs money, if you pay someone, is the time to keep it accurate, add photos and updates, and reply to reviews. On the Growth Partnership that work is part of the $300/month plan.",
+        a: "No. A Google Business Profile is free from Google. What costs money, if you pay someone, is the time to keep it accurate, add photos and updates, and reply to reviews. On ReviewReady that work is part of the $300/month plan.",
       },
       {
         q: "Will profile management get me into Google's top three?",
@@ -82,7 +82,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
     ],
     related: [
       { href: "/local-seo/google-reviews", label: "How to get more Google reviews, the right way" },
-      { href: "/pricing", label: "The Growth Partnership and other plans" },
+      { href: "/pricing", label: "ReviewReady and other plans" },
       { href: "/service-areas", label: "Towns we serve" },
       { href: "/aeo-geo/how-to-get-recommended-by-chatgpt", label: "How to get recommended by ChatGPT" },
     ],
@@ -138,7 +138,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
         h2: "How do 30 review requests a month work?",
         blocks: [
           {
-            p: "On the [Growth Partnership](/pricing) we send 30 review requests a month on your behalf, each with a direct link to your Google review form, so asking happens every month without anyone having to remember it.",
+            p: "On [ReviewReady](/pricing#reviewready) we send 30 review requests a month on your behalf, each with a direct link to your Google review form, so asking happens every month without anyone having to remember it.",
           },
           {
             todo: "describe how requests go out (text, email or both), when after the job, and confirm every customer is asked regardless of how the job went, since Google bans asking only happy customers.",
@@ -149,7 +149,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
         h2: "Why reply to reviews?",
         blocks: [
           {
-            p: "Because the next customer reads them. A thank-you on a good review shows you notice; a calm, specific reply to a bad one shows how you handle problems, which is often what a reader really wants to know. The Growth Partnership includes replies to your Google reviews.",
+            p: "Because the next customer reads them. A thank-you on a good review shows you notice; a calm, specific reply to a bad one shows how you handle problems, which is often what a reader really wants to know. ReviewReady includes replies to your Google reviews.",
           },
         ],
       },
@@ -186,7 +186,7 @@ export const LOCAL_SEO_GUIDES: ContentPage[] = [
     related: [
       { href: "/local-seo/google-business-profile-management", label: "Google Business Profile management" },
       { href: "/blog/reviews-are-the-storefront", label: "Why Google reviews are your storefront now" },
-      { href: "/pricing", label: "The Growth Partnership and other plans" },
+      { href: "/pricing", label: "ReviewReady and other plans" },
       { href: "/service-areas", label: "Towns we serve" },
     ],
     published: "2026-11-11",

@@ -5,6 +5,19 @@
  * schema all read these, keyed by plan slug, so the wording stays in step.
  * Prices themselves stay in the pricing table (src/lib/pricing.ts).
  */
+export const REVIEW_READY = "ReviewReady";
+export const GROWTH_PARTNERSHIP = "Growth Partnership";
+
+const PLAN_ANCHORS: Record<string, string> = {
+  "growth-partnership": "reviewready",
+  "social-cross-posting": "growth-partnership",
+};
+
+/** Keep saved plan IDs while making public links match the current names. */
+export function planAnchor(slug: string) {
+  return PLAN_ANCHORS[slug] ?? slug;
+}
+
 export const CUSTOM_AEO_BUILD = "Custom AEO & GEO Website Build";
 export const CLIENT_PORTAL_ACCESS = "Clients can request access to their own CRM or analytics in the ArkiTech Portal.";
 

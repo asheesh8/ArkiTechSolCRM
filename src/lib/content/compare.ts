@@ -33,7 +33,7 @@ export const COMPARISONS: ComparePageData[] = [
     "Monthly website plans in Vermont, compared",
     "Monthly Website Plans in Vermont, Compared | ArkiTech",
     "Monthly website plans from Vermont web designers side by side: price, contract length and what each includes, taken from each provider's published pages.",
-    ["Which Vermont providers publish monthly plans?", "What do the plans cost?", "What does each include?", "How long are the contracts?", "How does ArkiTech's Growth Partnership compare?"],
+    ["Which Vermont providers publish monthly plans?", "What do the plans cost?", "What does each include?", "How long are the contracts?", "How does ArkiTech's ReviewReady plan compare?"],
   ),
   draft(
     "one-time-vs-monthly-website",

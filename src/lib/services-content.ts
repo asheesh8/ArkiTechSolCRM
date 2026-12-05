@@ -48,9 +48,9 @@ type BlogTopic = Pick<Service, "slug" | "name" | "summary"> & { post: DemoPost; 
 const webDesignArticle: BlogTopic = {
   slug: "websites",
   name: "Web Design",
-  summary: "See how the Growth Partnership combines a custom website with Google Business Profile and review management.",
-  href: "/pricing#growth-partnership",
-  linkTitle: "Growth Partnership",
+  summary: "See how ReviewReady combines a custom website with Google Business Profile and review management.",
+  href: "/pricing#reviewready",
+  linkTitle: "ReviewReady",
   post: {
     slug: "speed-is-a-sales-number",
     title: "Speed is a sales number, not a tech number",
@@ -75,8 +75,8 @@ const crmArticle: BlogTopic = {
   slug: "dashboards",
   name: "CRM",
   summary: CLIENT_PORTAL_ACCESS,
-  href: "/pricing#growth-partnership",
-  linkTitle: "Growth Partnership",
+  href: "/pricing#reviewready",
+  linkTitle: "ReviewReady",
   post: {
     slug: "your-crm-is-a-notebook",
     title: "Your CRM is a notebook and that's the problem",
@@ -107,7 +107,7 @@ export const services: Service[] = [
     },
     tagline: "Share business updates across your social channels",
     summary:
-      "Keep your social accounts current by sharing the same business updates across the channels you choose. We coordinate publishing so you can send us an update once.",
+      "Growth Partnership includes social cross-posting. Send us a business update once and we’ll format and publish it across the channels you choose.",
     includes: [
       "Cross-posting to your agreed social channels",
       "Formatting updates for each channel",
@@ -200,8 +200,8 @@ export const services: Service[] = [
         a: "A normal small business site has a handful of pages. This build is up to 200 unique pages, each answering one real question a customer asks, written answer-first so an answer engine can quote it and a person can act on it.",
       },
       {
-        q: "Do I need the Growth Partnership as well?",
-        a: "No. The AEO & GEO Website Build is a one-time project on its own. Afterwards you can choose a hosting plan or own the site outright. The Growth Partnership is a separate plan for the website plus Google Business Profile and reviews.",
+        q: "Do I need a monthly plan as well?",
+        a: "No. The AEO & GEO Website Build is a one-time project on its own. Afterwards you can choose a hosting plan or own the site outright. ReviewReady and Growth Partnership are separate monthly packages.",
         link: { href: "/pricing", label: "Compare the plans" },
       },
     ],
