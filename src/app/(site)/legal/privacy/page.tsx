@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <article>
-      <DocHeader title="Privacy Policy" updated="December 3, 2026" active="privacy" />
+      <DocHeader title="Privacy Policy" updated="December 7, 2026" active="privacy" />
 
       <P>
         This Privacy Policy explains how {SMS_SENDER}{" "}(&ldquo;ArkiTech,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects,
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
 
         <Subhead>Information from ArkiTech team members</Subhead>
         <P>
-          ArkiTech team members who use Command Center, our internal workspace, may give us a mobile number to receive internal text notifications. We use
+          ArkiTech team members who use the ArkiTech Portal may give us a mobile number to receive internal lead alerts. We use
           that number only to send the notifications they opted in to, as described below.
         </P>
       </Section>
@@ -84,8 +84,8 @@ export default function PrivacyPolicyPage() {
           <Bullet>Provide services to clients and administer client relationships.</Bullet>
           <Bullet>Send service-related messages, administrative notices, invoices, and project communications.</Bullet>
           <Bullet>
-            Send internal new-lead notifications, company announcements, and system alerts by text to ArkiTech team members who opted in to them in
-            Command Center.
+            Send internal lead alerts to ArkiTech team members who opt in. We may also text people who consent about a website inquiry, or ask
+            clients who consent for a review after they receive services.
           </Bullet>
           <Bullet>Send marketing or business updates where permitted by law.</Bullet>
           <Bullet>Analyze website traffic, performance, and user interaction.</Bullet>
@@ -147,11 +147,10 @@ export default function PrivacyPolicyPage() {
             them, and "the above categories" has to have something above it. */}
         <Subhead>Mobile and text messaging information</Subhead>
         <P>
-          {SMS_SENDER} runs one text message program, {SMS_PROGRAM}. It sends internal new-lead notifications, company announcements, and system
-          alerts to ArkiTech team members who opt in under Settings &rarr; Text notifications in Command Center. New-lead notification frequency varies
-          as leads arrive; company announcements and system alerts total no more than 3 messages per week. Enrollment is optional and not required to use
-          Command Center. Message and data rates may apply. Reply STOP to opt out or HELP for help. Our{" "}
-          <InlineLink href="/legal/sms">SMS Terms</InlineLink> describe the program in full, including the exact automatic replies.
+          {SMS_PROGRAM} cover new website contact form submissions. To opt in, staff enter their mobile number, check the SMS alerts box, and
+          save the preference under <InlineLink href="https://www.arkitech.dev/account">Account and Security</InlineLink> in the ArkiTech Portal.
+          Message frequency varies as leads arrive. Enrollment is optional. Message and data rates may apply.
+          Reply STOP to opt out or HELP for help. See our <InlineLink href="/legal/sms">SMS Terms</InlineLink> for details.
         </P>
         <P>
           If you make an inquiry on our website, a team member may follow up by phone or email. If you opt in to SMS, we may text you about the inquiry.
