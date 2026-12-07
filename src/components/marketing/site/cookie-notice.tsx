@@ -10,7 +10,7 @@ import { readConsent, writeConsent, type ConsentValue } from "@/lib/consent";
  * page in Consent Mode, cookieless until the visitor accepts.
  * Closing without choosing is a decline, never a silent grant.
  */
-export function CookieNotice() {
+export function CookieNotice({ inline = false }: { inline?: boolean }) {
   const [answered, setAnswered] = useState<boolean | null>(null);
   const reduce = useReducedMotion();
 
@@ -34,9 +34,11 @@ export function CookieNotice() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 right-3 z-[75] sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[23rem]"
+          className={inline
+            ? "mx-auto w-full max-w-[25rem]"
+            : "fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 right-3 z-[75] sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[23rem]"}
         >
-          <div className="border border-[var(--rule)] bg-[var(--bg)] p-4 text-[var(--fg)] shadow-[var(--shadow)] sm:p-5">
+          <div className={`border border-[var(--rule)] bg-[var(--bg)] p-4 text-[var(--fg)] sm:p-5${inline ? "" : " shadow-[var(--shadow)]"}`}>
             <p className="text-[0.84rem] leading-relaxed text-[var(--fg-2)]">
               We use cookies to run this site, and Google Analytics counts visits without them. With your
               permission we also measure how our advertising performs, which sets cookies from Google and Meta. See our{" "}

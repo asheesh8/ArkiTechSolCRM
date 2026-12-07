@@ -27,12 +27,18 @@ const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("ark-theme");if
  * Everything public renders inside this: the site's fonts and stylesheet, the
  * theme, the Google tag, and the shared chrome. The CRM's own pages never load any of it.
  */
-export function SiteFrame({ children }: { children: React.ReactNode }) {
+export function SiteFrame({
+  children,
+  withChrome = true,
+}: {
+  children: React.ReactNode;
+  withChrome?: boolean;
+}) {
   return (
     <div className={`ark ${caslonDisplay.variable} ${caslonText.variable} ${schibsted.variable} ${dmMono.variable}`}>
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <GoogleTag />
-      <SiteChrome>{children}</SiteChrome>
+      {withChrome ? <SiteChrome>{children}</SiteChrome> : children}
     </div>
   );
 }
