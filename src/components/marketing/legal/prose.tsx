@@ -10,7 +10,7 @@ import { breadcrumbJsonLd } from "@/lib/marketing/seo";
 const DOCS = [
   { href: "/legal/privacy", label: "Privacy Policy", key: "privacy" },
   { href: "/legal/terms", label: "Terms of Service", key: "terms" },
-  { href: "/legal/sms", label: "SMS Terms", key: "sms" },
+  { href: "/legal/terms#sms-terms", label: "SMS Terms", key: "sms" },
 ] as const;
 
 export type LegalDoc = (typeof DOCS)[number]["key"];

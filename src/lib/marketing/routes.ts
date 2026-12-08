@@ -30,8 +30,7 @@ const STATIC: SiteRoute[] = [
   { path: "/local-seo", title: "Local SEO guides", updated: "2026-11-11", section: "local-seo" },
   { path: "/service-areas", title: "Service areas", updated: "2026-11-11", section: "areas" },
   { path: "/legal/privacy", title: "Privacy Policy", updated: "2026-12-07", section: "legal" },
-  { path: "/legal/terms", title: "Terms of Service", updated: "2026-10-14", section: "legal" },
-  { path: "/legal/sms", title: "SMS Terms", updated: "2026-12-07", section: "legal" },
+  { path: "/legal/terms", title: "Terms of Service", updated: "2026-12-07", section: "legal" },
 ];
 
 /** Content modules register their pages here as they're added. */

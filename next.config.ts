@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/what-a-missed-call-costs", destination: "/resources#articles", permanent: true },
       { source: "/ArkiTech-Solutions-Pricing-Guide.pdf", destination: "/pricing", permanent: true },
       // Pages folded into others or deleted outright.
+      { source: "/legal/sms", destination: "/legal/terms#sms-terms", permanent: true },
       { source: "/contact", destination: "/about", permanent: true },
       { source: "/cleaningbook", destination: "/", permanent: true },
       { source: "/videodemo", destination: "/", permanent: true },

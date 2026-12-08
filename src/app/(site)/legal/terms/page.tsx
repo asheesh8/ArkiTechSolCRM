@@ -1,8 +1,9 @@
 import { Bullet, Bullets, Callout, ContactBlock, DocHeader, InlineLink, P, StudioEmail, Section } from "@/components/marketing/legal/prose";
 import { pageMetadata } from "@/lib/marketing/seo";
+import { SmsTerms } from "./sms-terms";
 
 export const metadata = pageMetadata({
-  title: "Terms of Service | ArkiTech Solutions Web Design, Vermont",
+  title: "Terms of Service",
   description:
     "The terms that govern your access to and use of the ArkiTech Solutions website, arkitech-sol.com, including its forms, content and booking tools.",
   path: "/legal/terms",
@@ -28,6 +29,8 @@ export default function TermsOfServicePage() {
         engagements may be governed by separate written agreements. If there is a conflict between these Terms and a signed agreement between you and
         ArkiTech, the signed agreement controls for that engagement.
       </P>
+
+      <SmsTerms />
 
       <Section id="acceptance" title="1. Acceptance of These Terms">
         <P>By accessing or using the Site, you agree to these Terms. If you do not agree, do not use the Site.</P>
@@ -151,7 +154,7 @@ export default function TermsOfServicePage() {
           inquiry or relationship with ArkiTech.
         </P>
         <P>
-          Text messages require a separate, optional SMS opt-in. Our <InlineLink href="/legal/sms">SMS Terms</InlineLink> describe the texts you can
+          Text messages require a separate, optional SMS opt-in. Our <InlineLink href="/legal/terms#sms-terms">SMS Terms</InlineLink> describe the texts you can
           opt in to and how to get help or stop messages. Our <InlineLink href="/legal/privacy">Privacy Policy</InlineLink> explains how we use and
           protect mobile information and SMS consent.
         </P>

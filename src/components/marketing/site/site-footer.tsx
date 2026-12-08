@@ -81,7 +81,7 @@ export function SiteFooter() {
               <Link href="/legal/terms" className="hover:text-[var(--fg)]">Terms</Link>
             </li>
             <li>
-              <Link href="/legal/sms" className="hover:text-[var(--fg)]">SMS terms</Link>
+              <Link href="/legal/terms#sms-terms" className="hover:text-[var(--fg)]">SMS terms</Link>
             </li>
           </ul>
         </div>

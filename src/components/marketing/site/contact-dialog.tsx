@@ -350,7 +350,7 @@ export function ContactDialog() {
                             <label htmlFor="c-sms-opt-in">{CONTACT_SMS_CONSENT_TEXT}</label>{" "}
                             <span id="c-sms-policy-links">
                               See our <a href="/legal/privacy" target="_blank" className="text-link text-[var(--fg)]">Privacy Policy</a> and{" "}
-                              <a href="/legal/sms" target="_blank" className="text-link text-[var(--fg)]">SMS Terms</a>.
+                              <a href="/legal/terms#sms-terms" target="_blank" className="text-link text-[var(--fg)]">SMS Terms</a>.
                             </span>
                           </p>
                         </div>

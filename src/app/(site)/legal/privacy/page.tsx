@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/marketing/seo";
 import { SMS_PROGRAM, SMS_SENDER } from "@/lib/sms-program";
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy | ArkiTech Solutions Web Design, Vermont",
+  title: "Privacy Policy",
   description:
     "How ArkiTech Solutions LLC collects, uses, discloses, and protects personal information when you visit arkitech-sol.com, contact us, or become a client.",
   path: "/legal/privacy",
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
           {SMS_PROGRAM} cover new website contact form submissions. To opt in, staff enter their mobile number, check the SMS alerts box, and
           save the preference under <InlineLink href="https://www.arkitech.dev/account">Account and Security</InlineLink> in the ArkiTech Portal.
           Message frequency varies as leads arrive. Enrollment is optional. Message and data rates may apply.
-          Reply STOP to opt out or HELP for help. See our <InlineLink href="/legal/sms">SMS Terms</InlineLink> for details.
+          Reply STOP to opt out or HELP for help. See our <InlineLink href="/legal/terms#sms-terms">SMS Terms</InlineLink> for details.
         </P>
         <P>
           If you make an inquiry on our website, a team member may follow up by phone or email. If you opt in to SMS, we may text you about the inquiry.
