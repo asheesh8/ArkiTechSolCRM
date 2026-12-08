@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Lockup } from "@/components/marketing/brand/mark";
+import { BurlingtonHeroBackdrop } from "@/components/marketing/site/burlington-hero-backdrop";
 import { CookieNotice } from "@/components/marketing/site/cookie-notice";
 import { SiteFrame } from "@/components/marketing/site/site-frame";
 import { pageMetadata, SITE_URL } from "@/lib/marketing/seo";
@@ -16,14 +17,15 @@ export const metadata = {
 export default function ReviewPage() {
   return (
     <SiteFrame withChrome={false}>
-      <div className="flex min-h-dvh flex-col px-5 pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <header className="flex justify-center">
+      <div className="band-night relative isolate flex min-h-dvh flex-col overflow-hidden">
+        <BurlingtonHeroBackdrop />
+        <header className="flex justify-center px-5 pt-[max(1.75rem,env(safe-area-inset-top))]">
           <Link href="/" aria-label="ArkiTech Solutions, home">
             <Lockup compact />
           </Link>
         </header>
 
-        <main className="flex flex-1 flex-col items-center justify-center py-12 text-center sm:py-20">
+        <main className="flex flex-1 flex-col items-center justify-center px-5 pb-20 pt-12 text-center">
           <h1 className="ak-display h-lg text-balance">Leave us a review</h1>
           <p className="mt-3 max-w-xs text-[var(--fg-2)]">
             We’d love to hear about your experience working with us.
@@ -35,7 +37,9 @@ export default function ReviewPage() {
             Leave a Google review
           </a>
         </main>
+      </div>
 
+      <div className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
         <CookieNotice inline />
 
         <footer className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
