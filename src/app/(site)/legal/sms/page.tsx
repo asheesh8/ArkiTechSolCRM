@@ -82,12 +82,12 @@ export default function SmsTermsPage() {
 
       <Section id="privacy" title="5. Privacy">
         <Callout>
-          We do not sell mobile numbers or SMS consent data or share them with third parties or affiliates for marketing or promotional purposes.
-          We keep SMS opt-in records and consent internally.
+          No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.
         </Callout>
         <P>
-          When we send messages through Twilio, we provide the destination mobile number and the information needed to deliver the message on our
-          behalf. See our <InlineLink href="/legal/privacy">Privacy Policy</InlineLink> for details.
+          We use mobile numbers and SMS opt-in status solely to send the messages you requested and honor opt-out requests. We share information
+          with support-service subcontractors such as Twilio solely as necessary for message delivery and opt-in/opt-out compliance. SMS opt-in data
+          and consent are excluded from all other third-party sharing. See our <InlineLink href="/legal/privacy">Privacy Policy</InlineLink> for details.
         </P>
       </Section>
 

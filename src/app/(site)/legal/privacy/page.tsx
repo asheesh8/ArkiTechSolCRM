@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
         <Subhead>Information from ArkiTech team members</Subhead>
         <P>
           ArkiTech team members who use the ArkiTech Portal may give us a mobile number to receive internal lead alerts. We use
-          that number only to send the notifications they opted in to, as described below.
+          that number to send the notifications they opted in to and honor their opt-out requests, as described below.
         </P>
       </Section>
 
@@ -140,12 +140,18 @@ export default function PrivacyPolicyPage() {
           <Bullet>Other parties with your consent or at your direction.</Bullet>
         </Bullets>
 
-        {/* Required by US mobile carriers for A2P 10DLC campaign registration.
-            The wording is close to prescribed - reviewers look for these exact
-            commitments, so edit it only with that in mind. It sits directly
-            under the sharing categories because it carves an exception out of
-            them, and "the above categories" has to have something above it. */}
-        <Subhead>Mobile and text messaging information</Subhead>
+        <Subhead>SMS Communications and Mobile Information</Subhead>
+        <P>
+          ArkiTech Solutions LLC (operating as ArkiTech Solutions) collects mobile phone numbers and SMS opt-in status solely to send the text messages
+          you have requested (such as inquiry follow-ups, client review requests, or internal form alerts) and to honor opt-out requests.
+        </P>
+        <Callout>
+          No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Information sharing to subcontractors
+          in support services, such as customer service or our SMS delivery provider (Twilio), is permitted solely as necessary to deliver text messages
+          and process opt-in/opt-out compliance. All other use case categories exclude text messaging originator opt-in data and consent. This information
+          will not be shared with any third parties. We do not sell or share your SMS opt-in data or personal information with third parties for
+          marketing purposes.
+        </Callout>
         <P>
           {SMS_PROGRAM} cover new website contact form submissions. To opt in, staff enter their mobile number, check the SMS alerts box, and
           save the preference under <InlineLink href="https://www.arkitech.dev/account">Account and Security</InlineLink> in the ArkiTech Portal.
@@ -157,15 +163,6 @@ export default function PrivacyPolicyPage() {
           If you become a client and agreed to receive review requests, we may also text you to ask for a review of the service you received. Reply STOP
           to opt out or HELP for help.
         </P>
-        <P>
-          We keep SMS opt-in records internally to document your choice. For messages we send through Twilio, we provide the destination mobile number
-          and the information Twilio needs to deliver the message. Twilio receives that information solely to deliver messages on our behalf.
-        </P>
-        <Callout>
-          We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. No mobile information will be
-          shared with third parties or affiliates for marketing or promotional purposes. The sharing categories above exclude SMS opt-in records and
-          consent, which we keep internally.
-        </Callout>
 
         <P>
           Some privacy laws define &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; broadly to include certain advertising, analytics, or tracking activities. If

@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function TermsOfServicePage() {
   return (
     <article>
-      <DocHeader title="Terms of Service" updated="October 14, 2026" active="terms" />
+      <DocHeader title="Terms of Service" updated="December 7, 2026" active="terms" />
 
       <P>
         These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the ArkiTech Solutions website located at{" "}
@@ -149,6 +149,11 @@ export default function TermsOfServicePage() {
           If you contact us through the Site, by email, by phone, or through another channel, you authorize us to respond using the contact information you
           provide. Communications may include project-related messages, scheduling, proposals, business updates, or other information related to your
           inquiry or relationship with ArkiTech.
+        </P>
+        <P>
+          Text messages require a separate, optional SMS opt-in. Our <InlineLink href="/legal/sms">SMS Terms</InlineLink> describe the texts you can
+          opt in to and how to get help or stop messages. Our <InlineLink href="/legal/privacy">Privacy Policy</InlineLink> explains how we use and
+          protect mobile information and SMS consent.
         </P>
         <P>
           You may opt out of non-essential marketing communications by following the unsubscribe instructions in the message, if provided, or by contacting
